@@ -1,0 +1,153 @@
+---
+import Base from "../../layouts/Base.astro";
+import Shots from "../../components/Shots.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import { GAMES, type Game } from "../../lib/games";
+import { url } from "../../lib/url";
+
+export function getStaticPaths() {
+  return GAMES.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: Game };
+---
+<Base
+  title={game.title}
+  description={`${game.title} (${game.developer}, ${game.year}) in VNRevival: technical sheet, what works, the files it needs and screenshots.`}
+  current="games"
+>
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href={url("/games/")}>Supported games</a> / {game.engine}</p>
+      <h1>{game.title} <span class="jp" lang="ja">{game.original}</span></h1>
+      <p>{game.summary}</p>
+      <p class="game-status"><span class={`status ${game.status}`}>{game.statusLabel}</span> in VNRevival · {game.edition}</p>
+    </div>
+  </section>
+
+  <section class="section" id="sheet">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">01 — Technical sheet</span>
+        <div>
+          <h2>The game</h2>
+          <p>The game, the edition VNRevival supports and the engine it was made with.</p>
+        </div>
+      </div>
+      <div class="sheet">
+        <dl class="spec">
+          {game.sheet.map((r) => (
+            <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
+          ))}
+        </dl>
+        <div class="spec-side">
+          <h3>Recognised by</h3>
+          <p>VNRevival recognises the game folder when it holds:</p>
+          <ul class="detect">
+            {game.detect.map((f) => <li><code>{f}</code></li>)}
+          </ul>
+          <p class="hero-note">The folder is only read, never changed. See <a href={url("/manual/#the-library")}>the library</a> in the manual.</p>
+          <h3 class="spec-sources">Sources</h3>
+          <ul class="spec-links">
+            {game.links.map((l) => <li><a href={l.href} rel="noopener">{l.label} ↗</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">02 — Credits</span>
+        <div>
+          <h2>Who made it</h2>
+          <p>The main staff and the voice cast, as listed on <a href={game.links[0].href} rel="noopener">{game.links[0].label}</a>.</p>
+        </div>
+      </div>
+      <div class="sheet credits">
+        <dl class="spec">
+          {game.staff.map((s) => (
+            <div><dt>{s.role}</dt><dd>{s.names}</dd></div>
+          ))}
+        </dl>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Character</th><th>Voice</th></tr></thead>
+            <tbody>
+              {game.cast.map((c) => (
+                <tr>
+                  <td>{c.name} <span class="cast-jp" lang="ja">{c.jp}</span></td>
+                  <td>{c.voice ?? <span class="cast-none">—</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="files">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">03 — Data files</span>
+        <div>
+          <h2>What is inside</h2>
+          <p>
+            VNRevival reads these files straight from your copy. Their formats are worked out and documented in
+            <a href={url("/vntools/overflow-adv2/formats/")}>VNTools-rs</a>.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Holds</th><th class="num-col">Items</th><th class="num-col">Size</th></tr></thead>
+          <tbody>
+            {game.files.map((f) => (
+              <tr><td><code>{f.file}</code></td><td>{f.holds}</td><td class="num-col">{f.count}</td><td class="num-col">{f.size}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="status">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">04 — Status</span>
+        <div>
+          <h2>What works</h2>
+          <p>The game can be played from start to finish on its original scripts. Some details are still missing.</p>
+        </div>
+      </div>
+      <div class="pair game-lists">
+        <div class="pair-item">
+          <span class="tag"><span class="status ok">Working</span></span>
+          <ul>{game.works.map((w) => <li>{w}</li>)}</ul>
+        </div>
+        <div class="pair-item">
+          <span class="tag"><span class="status wip">Still missing</span></span>
+          <ul>{game.missing.map((m) => <li>{m}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">05 — Screenshots</span>
+        <div>
+          <h2>{game.title} in VNRevival</h2>
+          <p>Taken from VNRevival itself, at 1280 × 720. The game keeps its 4:3 picture.</p>
+        </div>
+      </div>
+      <Shots shots={game.shots} />
+      <p class="back"><a href={url("/games/")}>← All supported games</a></p>
+    </div>
+  </section>
+
+  <Lightbox />
+</Base>

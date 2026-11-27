@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import { GAMES } from "../../lib/games";
+import { url, GITHUB } from "../../lib/url";
+---
+<Base
+  title="Supported games"
+  description="The visual novels VNRevival can play today, with each game's engine, status, technical sheet and screenshots."
+  current="games"
+>
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="crumbs">VNRevival</p>
+      <h1>Supported games</h1>
+      <p>
+        One engine at a time, starting with Overflow's OverflowADV2. Each game has a page with its technical sheet,
+        what works and screenshots.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="games">
+        {GAMES.map((g) => (
+          <li>
+            <a class="game-card" href={url(`/games/${g.slug}/`)}>
+              <img src={url(g.cover)} alt="" width="1280" height="720" loading="lazy" />
+              <div>
+                <span class="tag">{g.engine}</span>
+                <h2>{g.title} <span class="jp" lang="ja">{g.original}</span></h2>
+                <p class="game-meta">{g.developer} · {g.year} · {g.edition}</p>
+                <p>{g.summary}</p>
+                <span class={`status ${g.status}`}>{g.statusLabel}</span>
+                <span class="more">Technical sheet and screenshots →</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="callout game-request">
+        <p>
+          Would you like a game supported? Open a <a href={`${GITHUB.vnrevival}/issues/new/choose`}>game request</a>
+          and say which game and edition you have. VNRevival never includes games: you always need your own legal copy.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

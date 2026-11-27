@@ -1,0 +1,17 @@
+---
+import { url } from "../lib/url";
+import type { Shot } from "../lib/games";
+
+interface Props { shots: Shot[]; cols?: 3 | 4 }
+const { shots, cols = 4 } = Astro.props;
+---
+<div class:list={["shots", { "shots-3": cols === 3 }]}>
+  {shots.map((s) => (
+    <figure>
+      <button type="button" data-zoom={url(s.src)} aria-label={`Enlarge: ${s.alt}`}>
+        <img src={url(s.src)} alt={s.alt} width="1280" height="720" loading="lazy" />
+      </button>
+      <figcaption>{s.caption}</figcaption>
+    </figure>
+  ))}
+</div>

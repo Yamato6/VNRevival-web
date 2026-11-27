@@ -1,17 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
 import MessageWindow from "../components/MessageWindow.astro";
+import Shots from "../components/Shots.astro";
+import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
+import { GAMES } from "../lib/games";
 
 const FALLBACK = "0.1.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
 const shots = [
-  { src: "game.png", alt: "Pure Mail running in VNRevival", caption: "The original scripts, voices and timings" },
-  { src: "library.png", alt: "The game library", caption: "One library for every game" },
-  { src: "history.png", alt: "The message history, with voices", caption: "History that replays voices" },
-  { src: "settings.png", alt: "Text settings with a live preview", caption: "Readable text, your way" },
+  { src: "/img/game.png", alt: "Pure Mail running in VNRevival", caption: "The original scripts, voices and timings" },
+  { src: "/img/library.png", alt: "The game library", caption: "One library for every game" },
+  { src: "/img/history.png", alt: "The message history, with voices", caption: "History that replays voices" },
+  { src: "/img/settings.png", alt: "Text settings with a live preview", caption: "Readable text, your way" },
 ];
 
 const features = [
@@ -83,16 +86,7 @@ const download = (
           <p>VNRevival shows the game's own screens untouched, and wraps them in one interface for saving, reading back and settings.</p>
         </div>
       </div>
-      <div class="shots">
-        {shots.map((s) => (
-          <figure>
-            <button type="button" data-zoom={url(`/img/${s.src}`)} aria-label={`Enlarge: ${s.alt}`}>
-              <img src={url(`/img/${s.src}`)} alt={s.alt} width="1280" height="720" loading="lazy" />
-            </button>
-            <figcaption>{s.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
+      <Shots shots={shots} />
     </div>
   </section>
 
@@ -129,17 +123,20 @@ const download = (
         <table>
           <thead><tr><th>Engine</th><th>Game</th><th>Status</th></tr></thead>
           <tbody>
-            <tr>
-              <td>OverflowADV2</td>
-              <td>Pure Mail (Overflow, 2001), DVD edition</td>
-              <td>
-                <span class="status wip">Playable</span><br />
-                <span class="hero-note">Runs on its original scripts; some effects and engine functions are still missing.</span>
-              </td>
-            </tr>
+            {GAMES.map((g) => (
+              <tr>
+                <td>{g.engine}</td>
+                <td><a href={url(`/games/${g.slug}/`)}>{g.title}</a> ({g.developer}, {g.year}), {g.edition}</td>
+                <td>
+                  <span class={`status ${g.status}`}>{g.statusLabel}</span><br />
+                  <span class="hero-note">Runs on its original scripts; some effects and engine functions are still missing.</span>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+      <p class="dl-meta"><a href={url("/games/")}>All supported games, with technical sheets and screenshots →</a></p>
     </div>
   </section>
 
@@ -245,8 +242,5 @@ const download = (
     </div>
   </section>
 
-  <dialog class="lightbox" aria-label="Screenshot">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <img src="" alt="" />
-  </dialog>
+  <Lightbox />
 </Base>

@@ -1,8 +1,9 @@
 // Makes the repositories' Markdown fit the site:
 // - links between documented files point at their pages here, other relative
 //   links point at the file on GitHub;
-// - the leading "# Title" and a hand-written table of contents are dropped,
-//   because the page layout shows its own.
+// - the leading "# Title", a hand-written table of contents and paragraphs
+//   that link to this website are dropped,
+//   because the page layout already covers them.
 import { posix, relative, sep } from "node:path";
 import { visit } from "unist-util-visit";
 import { PAGES, REPOS } from "./docs.mjs";
@@ -30,8 +31,13 @@ export default function remarkRepoLinks({ base = "/" } = {}) {
 
     // Drop the title and a table of contents that comes before the first section.
     const firstH2 = tree.children.findIndex((n) => n.type === "heading" && n.depth === 2);
+    // Also drop paragraphs that only point readers at this website.
+    const pointsHere = (node) =>
+      node.type === "paragraph" &&
+      node.children.some((c) => c.type === "link" && c.url.includes("yamato6.github.io/VNRevival-web"));
     tree.children = tree.children.filter((node, i) => {
       if (node.type === "heading" && node.depth === 1) return false;
+      if (pointsHere(node)) return false;
       if ((firstH2 === -1 || i < firstH2) && isTocList(node)) return false;
       return true;
     });

@@ -1,0 +1,22 @@
+---
+import { url, GITHUB } from "../lib/url";
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p><strong>VNRevival</strong> and <strong>VNTools-rs</strong> are free software under the MIT license, made by Yamato6.</p>
+      <p>
+        Neither ships any game: you need a legal copy. Game names, pictures and trademarks belong to their owners;
+        the screenshots show a copy of Pure Mail © Overflow. These projects are not affiliated with Overflow or any
+        other developer or publisher.
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <a href={url("/manual/")}>Manual</a>
+      <a href={url("/vntools/")}>VNTools-rs</a>
+      <a href={url("/developing/")}>Developing</a>
+      <a href={`${GITHUB.vnrevival}/releases`}>Releases</a>
+      <a href={`${GITHUB.vnrevival}/issues/new/choose`}>Report a problem</a>
+    </nav>
+  </div>
+</footer>

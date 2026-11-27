@@ -1,0 +1,69 @@
+---
+// Every documentation page, rendered from the project repositories' Markdown.
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { DOC_PAGES, REPOS } from "../lib/docs.mjs";
+import { url } from "../lib/url";
+
+export function getStaticPaths() {
+  return DOC_PAGES.map((page) => ({
+    params: { doc: page.path.replace(/^\/|\/$/g, "") },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const [repoName, ...rest] = page.file.split("/");
+const repo = REPOS[repoName as keyof typeof REPOS];
+const id = rest.join("/");
+const entry = await getEntry(repo.collection as "vnrevival" | "vntools", id);
+if (!entry) throw new Error(`Missing documentation file ${page.file} (is DOCS_ROOT right?)`);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const source = `${repo.github}/blob/main/${id}`;
+
+// Sibling pages shown under the title (a crate's README and its formats notes).
+const siblings = DOC_PAGES.filter((p) => p.crumbs.join("/") === page.crumbs.join("/") && p.crumbs.length > 1);
+const crumbLinks = page.crumbs.map((c: string, i: number) => {
+  const target = DOC_PAGES.find((p) => p.crumbs.length === i + 1 && p.crumbs[i] === c && p.file.endsWith("README.md"));
+  return { label: c, href: target && target.path !== page.path ? url(target.path) : null };
+});
+---
+<Base title={page.title} description={page.description} current={page.section}>
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="crumbs">
+        {crumbLinks.map((c, i) => (
+          <>{i > 0 && " / "}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>
+        ))}
+      </p>
+      <h1>{page.title}</h1>
+      <p>{page.description}</p>
+      {siblings.length > 1 && (
+        <nav class="doc-tabs" aria-label="In this crate">
+          {siblings.map((s) => (
+            <a href={url(s.path)} aria-current={s.path === page.path ? "page" : undefined}>
+              {s.file.endsWith("FORMATS.md") ? "Format notes" : "Overview"}
+            </a>
+          ))}
+        </nav>
+      )}
+    </div>
+  </section>
+  <div class="wrap doc">
+    <aside class="toc" aria-label="On this page">
+      {toc.length > 0 && (
+        <details open>
+          <summary>On this page</summary>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </details>
+      )}
+      <a class="toc-source" href={source}>View source on GitHub</a>
+    </aside>
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,252 @@
+---
+import Base from "../layouts/Base.astro";
+import MessageWindow from "../components/MessageWindow.astro";
+import { url, GITHUB } from "../lib/url";
+
+const FALLBACK = "0.1.0";
+const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
+const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
+
+const shots = [
+  { src: "game.png", alt: "Pure Mail running in VNRevival", caption: "The original scripts, voices and timings" },
+  { src: "library.png", alt: "The game library", caption: "One library for every game" },
+  { src: "history.png", alt: "The message history, with voices", caption: "History that replays voices" },
+  { src: "settings.png", alt: "Text settings with a live preview", caption: "Readable text, your way" },
+];
+
+const features = [
+  { t: "Runs the original scripts", d: "Each engine is reimplemented from its own bytecode, with the original timings, music, voices and movies." },
+  { t: "Windows, macOS and Linux", d: "One program with no installer. The picture keeps its shape in any window size or full screen." },
+  { t: "One interface for every game", d: "A library, 10 save slots per game, a history that replays voices, auto mode, and skipping that stops at unread text." },
+  { t: "Extras", d: "A CG gallery, a music room and scene replay. Progress made in the original game counts too." },
+  { t: "Easy to read", d: "Modern Japanese fonts, adjustable size and spacing, outlined text, high contrast and window opacity." },
+  { t: "English, Spanish and Japanese", d: "The interface comes in three languages, and you can change its wording for each one." },
+];
+
+const downloads = [
+  { key: "windows", os: "Windows", what: "Zip · Windows 10/11, x64", suffix: "windows-x64.zip" },
+  { key: "macos", os: "macOS", what: "Disk image · Intel & Apple Silicon, 11+", suffix: "macos.dmg" },
+  { key: "appimage", os: "Linux", what: "AppImage · x64", suffix: "linux-x64.AppImage" },
+  { key: "targz", os: "Linux", what: "Plain folder · x64", suffix: "linux-x64.tar.gz" },
+];
+
+const roadmap = [
+  { s: "done", t: "OverflowADV2 formats in VNTools-rs", d: "Images, audio, script bytecode and Indeo 5 video." },
+  { s: "done", t: "Runtime core", d: "Window, rendering, input, Japanese text, audio mixing and headless runs for tests." },
+  { s: "now", t: "Pure Mail complete", d: "The remaining engine functions and effects." },
+  { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
+  { s: "todo", t: "Mods and translations", d: "" },
+  { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
+];
+
+const download = (
+  "M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"
+);
+---
+<Base
+  title="VNRevival"
+  description="VNRevival plays old visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Starting with Pure Mail."
+  current="home"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker"><span class="hanko" aria-hidden="true">蘇</span> Open source · MIT</p>
+        <h1>Old visual novels, <em>revived.</em></h1>
+        <p class="lede">
+          VNRevival is a new engine for visual novels made for Windows 98. It reads the files of
+          <strong>your own copy</strong> of a game and plays its original scripts on Windows, macOS and Linux,
+          much as ScummVM does for adventure games.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-seal" href="#download" data-primary-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={download} /></svg>
+            <span><span data-primary-label>Download</span><small>Windows · macOS · Linux</small></span>
+          </a>
+          <a class="btn" href={url("/manual/")}>Read the manual</a>
+        </div>
+        <p class="hero-note">No game included: you need a legal copy. <a href="#download">All packages</a></p>
+      </div>
+      <div class="screen">
+        <img src={url("/img/game.png")} alt="Pure Mail running in VNRevival" width="1280" height="720" fetchpriority="high" />
+        <MessageWindow name="VNRevival" type>Your copy of the game, on today's computers.</MessageWindow>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">01 — Screens</span>
+        <div>
+          <h2>The game as it was, the comforts of now</h2>
+          <p>VNRevival shows the game's own screens untouched, and wraps them in one interface for saving, reading back and settings.</p>
+        </div>
+      </div>
+      <div class="shots">
+        {shots.map((s) => (
+          <figure>
+            <button type="button" data-zoom={url(`/img/${s.src}`)} aria-label={`Enlarge: ${s.alt}`}>
+              <img src={url(`/img/${s.src}`)} alt={s.alt} width="1280" height="720" loading="lazy" />
+            </button>
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">02 — Features</span>
+        <div>
+          <h2>What you get</h2>
+          <p>Everything lives in one program for every supported game, so each new engine gets the same interface for free.</p>
+        </div>
+      </div>
+      <ol class="features">
+        {features.map((f) => (
+          <li><h3>{f.t}</h3><p>{f.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">03 — Games</span>
+        <div>
+          <h2>Supported games</h2>
+          <p>
+            One engine at a time, starting with Overflow's OverflowADV2. Would you like a game supported?
+            Open a <a href={`${GITHUB.vnrevival}/issues/new/choose`}>game request</a>.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Engine</th><th>Game</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>OverflowADV2</td>
+              <td>Pure Mail (Overflow, 2001), DVD edition</td>
+              <td>
+                <span class="status wip">Playable</span><br />
+                <span class="hero-note">Runs on its original scripts; some effects and engine functions are still missing.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">04 — Get started</span>
+        <div>
+          <h2>Three steps to play</h2>
+          <p>No installer and nothing to configure. The game's own folder is only read, never changed.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><MessageWindow name="1 · Download">Get the package for your system below and open it.</MessageWindow></li>
+        <li><MessageWindow name="2 · Add game">Click <strong>Add game…</strong> and choose the folder where the game is installed.</MessageWindow></li>
+        <li><MessageWindow name="3 · Play">Click the game in your library. Saves, history and settings are always one key away.</MessageWindow></li>
+      </ol>
+      <a class="btn" href={url("/manual/")}>Read the full manual →</a>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">05 — Download</span>
+        <div>
+          <h2>Download <span data-version>v{FALLBACK}</span></h2>
+          <p>Extract and run, no installer. The packages are not signed, so the first launch needs one extra click; the <a href={url("/manual/#starting-vnrevival")}>manual</a> explains it for each system.</p>
+        </div>
+      </div>
+      <div class="downloads">
+        {downloads.map((d) => (
+          <a class="dl" href={direct(d.suffix)} data-pkg={d.key}>
+            <strong>{d.os}</strong>
+            <span>{d.what}</span>
+            <span data-size></span>
+            <code>{pkg(d.suffix)}</code>
+          </a>
+        ))}
+      </div>
+      <p class="dl-meta" data-release-meta>
+        Looking for older versions or release notes? See <a href={`${GITHUB.vnrevival}/releases`}>all releases</a>.
+        Prefer to build it yourself? <a href={url("/developing/#building-and-testing")}>Building from source</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">06 — Two projects</span>
+        <div>
+          <h2>An engine, and the tools behind it</h2>
+          <p>Each file format is first worked out in VNTools-rs, with notes and extraction tools. VNRevival then uses those readers to play the game.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="pair-item">
+          <span class="tag">Format library & CLI</span>
+          <h3>VNTools-rs</h3>
+          <ul>
+            <li>Readers for each engine's packs, images, audio, scripts and movies</li>
+            <li>The <code>vntools</code> command: list, extract, convert to PNG/WAV, disassemble</li>
+            <li>Reverse-engineering notes for every format</li>
+          </ul>
+          <a class="more" href={url("/vntools/")}>Explore VNTools-rs →</a>
+        </div>
+        <div class="pair-arrow" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h26m-8-8l8 8-8 8" /></svg>
+          feeds
+        </div>
+        <div class="pair-item">
+          <span class="tag">The player</span>
+          <h3>VNRevival</h3>
+          <ul>
+            <li>A backend per engine turns its scripts and assets into a playable session</li>
+            <li>A shared runtime: rendering, audio, Japanese text and input</li>
+            <li>One interface around every game: library, saves, history, settings, extras</li>
+          </ul>
+          <a class="more" href={url("/developing/")}>How it fits together →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">07 — Roadmap</span>
+        <div>
+          <h2>Where it is going</h2>
+          <p>Written in Rust, tested on Windows, macOS and Linux on every change. <a href={`${GITHUB.vnrevival}/blob/main/CONTRIBUTING.md`}>Contributions are welcome.</a></p>
+        </div>
+      </div>
+      <ol class="roadmap">
+        {roadmap.map((r) => (
+          <li class={r.s}>
+            <strong>{r.t}{r.s === "now" && " — in progress"}</strong>
+            {r.d && <span>{r.d}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <img src="" alt="" />
+  </dialog>
+</Base>

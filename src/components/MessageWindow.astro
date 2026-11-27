@@ -1,0 +1,10 @@
+---
+// A visual novel message window: a speaker name in 【】 and a line of text
+// that ends with the seal's ▼ cursor.
+interface Props { name: string; type?: boolean; class?: string }
+const { name, type = false, class: cls } = Astro.props;
+---
+<div class:list={["msg", cls]}>
+  <span class="msg-name">【{name}】</span>
+  <p><span data-type={type ? "" : undefined}><slot /></span><span class="msg-cursor" aria-hidden="true"></span></p>
+</div>

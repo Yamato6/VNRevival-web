@@ -1,0 +1,59 @@
+// Makes the repositories' Markdown fit the site:
+// - links between documented files point at their pages here, other relative
+//   links point at the file on GitHub;
+// - the leading "# Title" and a hand-written table of contents are dropped,
+//   because the page layout shows its own.
+import { posix, relative, sep } from "node:path";
+import { visit } from "unist-util-visit";
+import { PAGES, REPOS } from "./docs.mjs";
+
+function locate(filePath) {
+  for (const [name, repo] of Object.entries(REPOS)) {
+    const rel = relative(repo.dir, filePath);
+    if (rel && !rel.startsWith("..") && !rel.includes(":")) return { name, repo, rel: rel.split(sep).join("/") };
+  }
+  return null;
+}
+
+const isTocList = (node) =>
+  node.type === "list" &&
+  node.children.every((item) => {
+    const para = item.children?.[0];
+    const link = para?.children?.[0];
+    return item.children.length === 1 && para.children.length === 1 && link?.type === "link" && link.url.startsWith("#");
+  });
+
+export default function remarkRepoLinks({ base = "/" } = {}) {
+  const prefix = base.replace(/\/$/, "");
+  return (tree, file) => {
+    const where = file.path ? locate(file.path) : null;
+
+    // Drop the title and a table of contents that comes before the first section.
+    const firstH2 = tree.children.findIndex((n) => n.type === "heading" && n.depth === 2);
+    tree.children = tree.children.filter((node, i) => {
+      if (node.type === "heading" && node.depth === 1) return false;
+      if ((firstH2 === -1 || i < firstH2) && isTocList(node)) return false;
+      return true;
+    });
+
+    if (!where) return;
+    const dir = posix.dirname(where.rel);
+
+    visit(tree, ["link", "definition"], (node) => {
+      const url = node.url;
+      if (!url || /^[a-z]+:|^#|^\/\//i.test(url)) return;
+      const [path, hash = ""] = url.split("#");
+      let target = posix.normalize(posix.join(dir, path));
+      const isDir = path.endsWith("/") || path === "." || path === "";
+      if (isDir) target = posix.join(target, "README.md");
+      const page = PAGES[`${where.name}/${target}`];
+      const anchor = hash ? `#${hash}` : "";
+      if (page) {
+        node.url = `${prefix}${page}${anchor}`;
+      } else {
+        const shown = isDir ? posix.dirname(target) : target;
+        node.url = `${where.repo.github}/${isDir ? "tree" : "blob"}/main/${shown === "." ? "" : shown}${anchor}`;
+      }
+    });
+  };
+}

@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import MessageWindow from "../components/MessageWindow.astro";
+import { url } from "../lib/url";
+---
+<Base title="Page not found" description="This page does not exist.">
+  <section class="hero">
+    <div class="wrap" style="display:block; max-width: 720px">
+      <h1>Page not found</h1>
+      <MessageWindow name="？？？">This route was never in the script. Let's go back to the title screen.</MessageWindow>
+      <p style="margin-top: 28px"><a class="btn btn-seal" href={url("/")}>Back to the home page</a></p>
+    </div>
+  </section>
+</Base>

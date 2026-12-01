@@ -119,7 +119,7 @@ const { game } = Astro.props as { game: Game };
         <span class="num">04 — Status</span>
         <div>
           <h2>What works</h2>
-          <p>The game can be played from start to finish on its original scripts. Some details are still missing.</p>
+          <p>The game can be played from start to finish on its original scripts. A few details are still approximations.</p>
         </div>
       </div>
       <div class="pair game-lists">
@@ -128,7 +128,7 @@ const { game } = Astro.props as { game: Game };
           <ul>{game.works.map((w) => <li>{w}</li>)}</ul>
         </div>
         <div class="pair-item">
-          <span class="tag"><span class="status wip">Still missing</span></span>
+          <span class="tag"><span class="status wip">Not yet exact</span></span>
           <ul>{game.missing.map((m) => <li>{m}</li>)}</ul>
         </div>
       </div>

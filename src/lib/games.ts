@@ -97,15 +97,15 @@ export const GAMES: Game[] = [
     ],
     works: [
       "Boots like the original and runs its compiled scripts on a reimplemented script machine; an automated walk covers the whole game",
-      "Title menu, messages with speaker colours and voices, choices, backgrounds and character sprites",
-      "Transitions with the original timings: cross-fade and the \"morning light\" wipe",
+      "The original title menu, with its variants and hover pictures, and messages with speaker colours and voices",
+      "Choices, backgrounds, and character sprites placed left, centre or right, tinted for evening and night, moving their mouth while they speak",
+      "Transitions with the original timings: cross-fade, the patterned wipes most scene changes use, and the \"morning light\" wipe",
       "Music, sound effects and voices, with their fade-outs",
       "The in-game PC: chat client, mailer, letters, taskbar clock and pop-up animations",
       "The opening movie, the calendar's voices and each ending's staff roll",
       "CG gallery, music room and scene replay, reading progress from the original's saves",
     ],
     missing: [
-      "Several effects and engine functions (skipped and reported on the console)",
       "Fonts and colours inside the PC's windows are approximations",
       "Saves made with the original program cannot be loaded",
     ],

@@ -1,6 +1,7 @@
 // Makes the repositories' Markdown fit the site:
 // - links between documented files point at their pages here, other relative
-//   links point at the file on GitHub;
+//   links point at the file on GitHub, and site paths ("/manual/") get the
+//   deploy base;
 // - the leading "# Title", a hand-written table of contents and paragraphs
 //   that link to this website are dropped,
 //   because the page layout already covers them.
@@ -48,6 +49,11 @@ export default function remarkRepoLinks({ base = "/" } = {}) {
     visit(tree, ["link", "definition"], (node) => {
       const url = node.url;
       if (!url || /^[a-z]+:|^#|^\/\//i.test(url)) return;
+      // A site path ("/manual/"), as the guides use: add the deploy base.
+      if (url.startsWith("/")) {
+        node.url = `${prefix}${url}`;
+        return;
+      }
       const [path, hash = ""] = url.split("#");
       let target = posix.normalize(posix.join(dir, path));
       const isDir = path.endsWith("/") || path === "." || path === "";

@@ -58,7 +58,7 @@ export const GAMES: Game[] = [
       { label: "Supported edition", value: "DVD edition (PureMail DVD版), 1 DVD, 2 April 2003" },
       { label: "Platform", value: "Windows" },
       { label: "Resolution", value: "800 × 600, shown at 4:3 in any window; text drawn at the window's resolution" },
-      { label: "Language", value: "Japanese" },
+      { label: "Language", value: "Japanese; fan translations load in VNRevival as mods" },
       { label: "Voices", value: "Partially voiced" },
       { label: "Play time", value: "Long (30–50 hours)" },
       { label: "Age rating", value: "18+" },
@@ -104,6 +104,7 @@ export const GAMES: Game[] = [
       "The in-game PC: chat client, mailer, letters, taskbar clock and pop-up animations",
       "The opening movie, the calendar's voices and each ending's staff roll",
       "CG gallery, music room and scene replay, reading progress from the original's saves",
+      "Translation mods: the text in another language, with the characters' names in it, voices kept",
     ],
     missing: [
       "Fonts and colours inside the PC's windows are approximations",

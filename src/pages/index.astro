@@ -39,7 +39,7 @@ const roadmap = [
   { s: "now", t: "Pure Mail complete", d: "The remaining engine functions and effects." },
   { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
   { s: "now", t: "Mods and translations", d: "Translations of the game text are in; replacing pictures and sounds is next." },
-  { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
+  { s: "todo", t: "More engines", d: "VNTools-rs already reads Large PonPon (1999), made with Overflow's earlier engine. Tell us which game you would like to see next." },
 ];
 
 const download = (
@@ -158,10 +158,31 @@ const download = (
     </div>
   </section>
 
+  <section class="section" id="translations">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">05 — Translations</span>
+        <div>
+          <h2>Play it in your language</h2>
+          <p>
+            Fan translations install next to the game as mods, without changing any of its files. Anyone can make one:
+            VNTools-rs exports the game's text as standard PO files, ready for any translation editor.
+          </p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files, 86 561 of them for Pure Mail.</MessageWindow></li>
+        <li><MessageWindow name="2 · Translate">Fill them in with Poedit or any PO editor, and let <code>vntools</code> check the placeholders and your progress.</MessageWindow></li>
+        <li><MessageWindow name="3 · Play">Add a <code>mod.json</code>, drop the folder into VNRevival's mods folder and choose it in <em>Settings → Game</em>.</MessageWindow></li>
+      </ol>
+      <a class="btn" href={url("/translations/")}>Read the translation guide →</a>
+    </div>
+  </section>
+
   <section class="section" id="download">
     <div class="wrap">
       <div class="section-head">
-        <span class="num">05 — Download</span>
+        <span class="num">06 — Download</span>
         <div>
           <h2>Download <span data-version>v{FALLBACK}</span></h2>
           <p>Extract and run, no installer. The packages are not signed, so the first launch needs one extra click; the <a href={url("/manual/#starting-vnrevival")}>manual</a> explains it for each system.</p>
@@ -187,7 +208,7 @@ const download = (
   <section class="section" id="projects">
     <div class="wrap">
       <div class="section-head">
-        <span class="num">06 — Two projects</span>
+        <span class="num">07 — Two projects</span>
         <div>
           <h2>An engine, and the tools behind it</h2>
           <p>Each file format is first worked out in VNTools-rs, with notes and extraction tools. VNRevival then uses those readers to play the game.</p>
@@ -199,7 +220,8 @@ const download = (
           <h3>VNTools-rs</h3>
           <ul>
             <li>Readers for each engine's packs, images, audio, scripts and movies</li>
-            <li>The <code>vntools</code> command: list, extract, convert to PNG/WAV, disassemble</li>
+            <li>The <code>vntools</code> command: list, extract, convert to PNG/WAV/MIDI, disassemble</li>
+            <li>Exports the game's text to PO files for translators, and checks their work</li>
             <li>Reverse-engineering notes for every format</li>
           </ul>
           <a class="more" href={url("/vntools/")}>Explore VNTools-rs →</a>
@@ -225,7 +247,7 @@ const download = (
   <section class="section" id="roadmap">
     <div class="wrap">
       <div class="section-head">
-        <span class="num">07 — Roadmap</span>
+        <span class="num">08 — Roadmap</span>
         <div>
           <h2>Where it is going</h2>
           <p>Written in Rust, tested on Windows, macOS and Linux on every change. <a href={`${GITHUB.vnrevival}/blob/main/CONTRIBUTING.md`}>Contributions are welcome.</a></p>

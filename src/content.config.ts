@@ -14,9 +14,14 @@ const vnrevival = defineCollection({
 const vntools = defineCollection({
   loader: glob({
     base: pathToFileURL(REPOS["VNTools-rs"].dir + "/"),
-    pattern: ["README.md", "{overflow-adv2,indeo}/{README,FORMATS}.md"],
+    pattern: ["README.md", "{overflow-adv2,overflow-lpp,indeo}/{README,FORMATS}.md", "vntools-po/README.md"],
     generateId: keepPath,
   }),
 });
 
-export const collections = { vnrevival, vntools };
+// Guides written for this website, such as the translation tutorial.
+const guides = defineCollection({
+  loader: glob({ base: pathToFileURL(REPOS["VNRevival-web"].dir + "/"), pattern: "src/guides/*.md", generateId: keepPath }),
+});
+
+export const collections = { vnrevival, vntools, guides };

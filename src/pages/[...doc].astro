@@ -16,7 +16,7 @@ const { page } = Astro.props;
 const [repoName, ...rest] = page.file.split("/");
 const repo = REPOS[repoName as keyof typeof REPOS];
 const id = rest.join("/");
-const entry = await getEntry(repo.collection as "vnrevival" | "vntools", id);
+const entry = await getEntry(repo.collection as "vnrevival" | "vntools" | "guides", id);
 if (!entry) throw new Error(`Missing documentation file ${page.file} (is DOCS_ROOT right?)`);
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);

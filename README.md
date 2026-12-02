@@ -9,8 +9,9 @@ GitHub Pages.
 
 ## Where the content comes from
 
-The landing page is written here (`src/pages/index.astro`). The
-documentation pages are **not copied**: they are rendered from the
+The landing page (`src/pages/index.astro`) and the guides
+(`src/guides/`) are written here. The other documentation pages are
+**not copied**: they are rendered from the
 project repositories when the site is built.
 
 | Page | Source |
@@ -20,6 +21,7 @@ project repositories when the site is built.
 | `/vntools/` | `VNTools-rs/README.md` |
 | `/vntools/<crate>/` | `VNTools-rs/<crate>/README.md` |
 | `/vntools/<crate>/formats/` | `VNTools-rs/<crate>/FORMATS.md` |
+| `/translations/` | `src/guides/translations.md` (written here) |
 
 The list lives in [`src/lib/docs.mjs`](src/lib/docs.mjs). Links between
 those files are turned into links between pages, and other relative

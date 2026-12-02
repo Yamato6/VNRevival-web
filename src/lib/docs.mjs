@@ -9,6 +9,9 @@ export const DOCS_ROOT = resolve(site, process.env.DOCS_ROOT ?? "..");
 export const REPOS = {
   VNRevival: { dir: resolve(DOCS_ROOT, "VNRevival"), github: "https://github.com/Yamato6/VNRevival", collection: "vnrevival" },
   "VNTools-rs": { dir: resolve(DOCS_ROOT, "VNTools-rs"), github: "https://github.com/Yamato6/VNTools-rs", collection: "vntools" },
+  // Guides written for the website itself. Keep it last: in CI the other
+  // repositories are checked out inside this one (DOCS_ROOT=external).
+  "VNRevival-web": { dir: site, github: "https://github.com/Yamato6/VNRevival-web", collection: "guides" },
 };
 
 /**
@@ -23,6 +26,14 @@ export const DOC_PAGES = [
     crumbs: ["VNRevival"],
     title: "User manual",
     description: "Install VNRevival, add your game, and learn the controls, saves, settings and where your files are kept.",
+  },
+  {
+    file: "VNRevival-web/src/guides/translations.md",
+    path: "/translations/",
+    section: "translations",
+    crumbs: ["Guides"],
+    title: "Translating a game",
+    description: "From the game's scripts to a translation you can play: export the text, translate it, check it and install it in VNRevival as a mod.",
   },
   {
     file: "VNRevival/docs/DEVELOPING.md",
@@ -57,6 +68,22 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for the OverflowADV2 engine's file formats.",
   },
   {
+    file: "VNTools-rs/overflow-lpp/README.md",
+    path: "/vntools/overflow-lpp/",
+    section: "vntools",
+    crumbs: ["VNTools-rs", "overflow-lpp"],
+    title: "overflow-lpp",
+    description: "Readers for Overflow's first engine, used by Large PonPon: packs, images, audio, music and scripts.",
+  },
+  {
+    file: "VNTools-rs/overflow-lpp/FORMATS.md",
+    path: "/vntools/overflow-lpp/formats/",
+    section: "vntools",
+    crumbs: ["VNTools-rs", "overflow-lpp"],
+    title: "Large PonPon formats",
+    description: "Reverse-engineering notes for the file formats of Overflow's first engine.",
+  },
+  {
     file: "VNTools-rs/indeo/README.md",
     path: "/vntools/indeo/",
     section: "vntools",
@@ -71,6 +98,14 @@ export const DOC_PAGES = [
     crumbs: ["VNTools-rs", "indeo"],
     title: "AVI and Indeo 5 formats",
     description: "Notes on the AVI container and the Intel Indeo Video 5 codec.",
+  },
+  {
+    file: "VNTools-rs/vntools-po/README.md",
+    path: "/vntools/vntools-po/",
+    section: "vntools",
+    crumbs: ["VNTools-rs", "vntools-po"],
+    title: "vntools-po",
+    description: "A reader and writer for gettext PO files, the format game translations are exchanged in.",
   },
 ];
 

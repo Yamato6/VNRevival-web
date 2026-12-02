@@ -6,7 +6,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "0.4.0";
+const FALLBACK = "0.5.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
@@ -23,7 +23,7 @@ const features = [
   { t: "One interface for every game", d: "A library, 10 save slots per game, a history that replays voices, auto mode, and skipping that stops at unread text." },
   { t: "Extras", d: "A CG gallery, a music room and scene replay. Progress made in the original game counts too." },
   { t: "Easy to read", d: "Modern Japanese fonts, adjustable size and spacing, outlined text, high contrast and window opacity." },
-  { t: "English, Spanish and Japanese", d: "The interface comes in three languages, and you can change its wording for each one." },
+  { t: "English, Spanish and Japanese", d: "The interface comes in three languages, and you can change its wording for each one. Fan translations of the games install as mods." },
 ];
 
 const downloads = [
@@ -38,7 +38,7 @@ const roadmap = [
   { s: "done", t: "Runtime core", d: "Window, rendering, input, Japanese text, audio mixing and headless runs for tests." },
   { s: "now", t: "Pure Mail complete", d: "The remaining engine functions and effects." },
   { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
-  { s: "todo", t: "Mods and translations", d: "" },
+  { s: "now", t: "Mods and translations", d: "Translations of the game text are in; replacing pictures and sounds is next." },
   { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
 ];
 

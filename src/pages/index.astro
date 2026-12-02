@@ -6,7 +6,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "0.3.0";
+const FALLBACK = "0.4.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
@@ -18,7 +18,7 @@ const shots = [
 ];
 
 const features = [
-  { t: "Runs the original scripts", d: "Each engine is reimplemented from its own bytecode, with the original timings, music, voices and movies." },
+  { t: "Runs the original scripts", d: "Each engine is reimplemented from its own bytecode, with the original timings, music, voices and movies, and optional filters that smooth blocky movies and lower the hiss of compressed sound." },
   { t: "Windows, macOS and Linux", d: "One program with no installer. The picture keeps its shape in any window size or full screen, with sharp text at your screen's resolution and optional upscaling." },
   { t: "One interface for every game", d: "A library, 10 save slots per game, a history that replays voices, auto mode, and skipping that stops at unread text." },
   { t: "Extras", d: "A CG gallery, a music room and scene replay. Progress made in the original game counts too." },

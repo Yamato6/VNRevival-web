@@ -57,7 +57,7 @@ export const GAMES: Game[] = [
       { label: "First release", value: "25 August 2000, 2 CDs" },
       { label: "Supported edition", value: "DVD edition (PureMail DVD版), 1 DVD, 2 April 2003" },
       { label: "Platform", value: "Windows" },
-      { label: "Resolution", value: "800 × 600, shown at 4:3 in any window" },
+      { label: "Resolution", value: "800 × 600, shown at 4:3 in any window; text drawn at the window's resolution" },
       { label: "Language", value: "Japanese" },
       { label: "Voices", value: "Partially voiced" },
       { label: "Play time", value: "Long (30–50 hours)" },

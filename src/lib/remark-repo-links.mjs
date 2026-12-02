@@ -2,6 +2,7 @@
 // - links between documented files point at their pages here, other relative
 //   links point at the file on GitHub, and site paths ("/manual/") get the
 //   deploy base;
+// - short inline code does not wrap;
 // - the leading "# Title", a hand-written table of contents and paragraphs
 //   that link to this website are dropped,
 //   because the page layout already covers them.
@@ -25,6 +26,9 @@ const isTocList = (node) =>
     return item.children.length === 1 && para.children.length === 1 && link?.type === "link" && link.url.startsWith("#");
   });
 
+// Longest inline code kept on one line; longer code (paths, commands) may wrap.
+const SHORT_CODE = 24;
+
 export default function remarkRepoLinks({ base = "/" } = {}) {
   const prefix = base.replace(/\/$/, "");
   return (tree, file) => {
@@ -41,6 +45,14 @@ export default function remarkRepoLinks({ base = "/" } = {}) {
       if (pointsHere(node)) return false;
       if ((firstH2 === -1 || i < firstH2) && isTocList(node)) return false;
       return true;
+    });
+
+    // Short inline code (flags such as `--force`, names, placeholders) is
+    // kept on one line: browsers would otherwise break it after a hyphen.
+    visit(tree, "inlineCode", (node) => {
+      if (node.value.length <= SHORT_CODE) {
+        node.data = { ...node.data, hProperties: { ...node.data?.hProperties, className: ["nowrap"] } };
+      }
     });
 
     if (!where) return;

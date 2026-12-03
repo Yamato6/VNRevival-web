@@ -46,9 +46,9 @@ export const GAMES: Game[] = [
     year: 2000,
     edition: "DVD edition",
     engine: "OverflowADV2",
-    status: "wip",
-    statusLabel: "Playable",
-    statusNote: "Playable from start to finish on its original scripts; fonts and colours inside the in-game PC are approximations.",
+    status: "ok",
+    statusLabel: "Complete",
+    statusNote: "Every engine function is implemented and checked against the original program; it plays as close to the original as VNRevival can.",
     summary:
       "Kei finds it easier to talk to people online than face to face. Every night he chats with EVE, until he finds out " +
       "she is his classmate Midori, who has fallen for his online self, A,W. Set in the same world as School Days.",
@@ -110,8 +110,9 @@ export const GAMES: Game[] = [
       "Translation mods: the text in another language, with the characters' names in it, voices kept",
     ],
     missing: [
-      "Fonts and colours inside the PC's windows are approximations",
-      "Saves made with the original program cannot be loaded",
+      "VNRevival's own load, save, extras and options screens stand in for the original's",
+      "Saves made with the original program cannot be loaded; its progress (gallery, scenes, endings) is read",
+      "Lines break by VNRevival's rules, not the original's",
     ],
     shots: [
       { src: "/games/pure-mail/title.webp", alt: "Pure Mail's title screen in VNRevival", caption: "The original title screen" },

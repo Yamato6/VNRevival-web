@@ -3,7 +3,7 @@
   "use strict";
 
   const REPO = "Yamato6/VNRevival";
-  const FALLBACK_VERSION = "0.5.0";
+  const FALLBACK_VERSION = "0.6.0";
   const PACKAGES = {
     windows: { suffix: "windows-x64.zip" },
     macos: { suffix: "macos.dmg" },

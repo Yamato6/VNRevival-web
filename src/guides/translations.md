@@ -16,7 +16,8 @@ install it in VNRevival. You do not need to know how to program.
 * **Your copy of Pure Mail** (DVD edition), installed or copied to your
   computer: the folder that holds `PMAIL.EXE` and `PACK/`. The text is
   in `PACK/SCRIPT.DAT`.
-* **[VNRevival](/#download) 0.5.0 or newer**, to play the translation.
+* **[VNRevival](/#download) 0.5.0 or newer**, to play the translation
+  (0.6.0 or newer for Large PonPon).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text. There are no ready-made downloads of it yet; it is
   built with Rust in one command:
@@ -231,7 +232,9 @@ respect the wishes of the game's rights holders.
 ## Other games
 
 VNTools-rs can also export the text of **Large PonPon**, with
-`vntools lpp text export` and `vntools lpp text check`; its rules are in
-the [overflow-lpp guide](/vntools/overflow-lpp/#translating). VNRevival
-does not play Large PonPon yet, so those translations cannot be loaded
-for now.
+`vntools lpp text export` and `vntools lpp text check` (182 files,
+11 605 texts); its rules are in the
+[overflow-lpp guide](/vntools/overflow-lpp/#translating). VNRevival 0.6.0
+and newer load them like Pure Mail's: a folder with `mod.json` and the
+PO files, in the mods folder that *Settings → Game* shows for Large
+PonPon.

@@ -16,6 +16,8 @@ export interface Game {
   engine: string;
   status: Status;
   statusLabel: string;
+  /** One line under the status in the home page's table. */
+  statusNote: string;
   summary: string;
   cover: string;
   /** The technical sheet, in display order. */
@@ -46,6 +48,7 @@ export const GAMES: Game[] = [
     engine: "OverflowADV2",
     status: "wip",
     statusLabel: "Playable",
+    statusNote: "Playable from start to finish on its original scripts; fonts and colours inside the in-game PC are approximations.",
     summary:
       "Kei finds it easier to talk to people online than face to face. Every night he chats with EVE, until he finds out " +
       "she is his classmate Midori, who has fallen for his online self, A,W. Set in the same world as School Days.",
@@ -115,6 +118,92 @@ export const GAMES: Game[] = [
       { src: "/games/pure-mail/prologue.webp", alt: "The hero's room in the prologue, with a message", caption: "The prologue" },
       { src: "/games/pure-mail/chat.webp", alt: "A chat with EVE on the in-game PC", caption: "Chatting with EVE on the in-game PC" },
       { src: "/img/game.png", alt: "Pure Mail running in VNRevival", caption: "Characters, voices and the original timings" },
+    ],
+  },
+  {
+    slug: "large-ponpon",
+    title: "Large PonPon",
+    original: "ら～じPonPon",
+    developer: "0verflow",
+    year: 1999,
+    edition: "CD edition",
+    engine: "Overflow MAIN.EXE",
+    status: "wip",
+    statusLabel: "Playable",
+    statusNote: "Playable on its original scripts; tests play it to twelve endings. Its MIDI music sounds close to, not exactly like, the original.",
+    summary:
+      "Ayumu's girlfriend Rurika comes back early from Paris, pregnant, and leaves after a fight. He finds her in a maternity " +
+      "ward, where he also meets his childhood friend Yukari and Touri, a married patient. Overflow's first game, set in the same world as Pure Mail.",
+    cover: "/games/large-ponpon/bookstore.webp",
+    sheet: [
+      { label: "Title", value: "ら～じPonPon (Large PonPon)" },
+      { label: "Developer", value: "0verflow (オーバーフロー)" },
+      { label: "Publisher", value: "0verflow" },
+      { label: "First release", value: "26 November 1999, 1 CD (first press edition)" },
+      { label: "Other editions", value: "Resale (7 May 2001, CD), Overflow Premium Trilogy Box (27 January 2006, DVD), download edition (26 January 2007)" },
+      { label: "Supported edition", value: "CD edition; tested with the 1.01I update of MAIN.EXE" },
+      { label: "Platform", value: "Windows" },
+      { label: "Resolution", value: "800 × 600, shown at 4:3 in any window; text drawn at the window's resolution" },
+      { label: "Language", value: "Japanese; fan translations load in VNRevival as mods" },
+      { label: "Voices", value: "Partially voiced" },
+      { label: "Play time", value: "Short (about 8 hours)" },
+      { label: "Age rating", value: "18+" },
+      { label: "Engine", value: "Overflow's first engine, MAIN.EXE (\"Main System\")" },
+      { label: "Music", value: "MIDI, played through the bundled GeneralUser GS SoundFont" },
+      { label: "Related", value: "Same setting as Pure Mail (2000)" },
+    ],
+    staff: [
+      { role: "Director & scenario", names: "Mathers Numakichi" },
+      { role: "Scenario assistance", names: "Amano Takashi" },
+      { role: "Character design & art", names: "Bou; NishiEda (guest character design)" },
+      { role: "Backgrounds", names: "Kawasemi Haruka" },
+      { role: "Music", names: "ZEL" },
+      { role: "Programming", names: "GON" },
+      { role: "Sound production", names: "Atelier Peach" },
+    ],
+    cast: [
+      { name: "Inou Ayumu (protagonist)", jp: "伊能 歩" },
+      { name: "Washino Rurika", jp: "鷲野 るり香", voice: "Shion Miyabi" },
+      { name: "Nagawa Yukari", jp: "奈川 ゆかり", voice: "Haneda Rika" },
+      { name: "Sawagoe Touri", jp: "沢越 桃里", voice: "Nene" },
+      { name: "Washino Misaki", jp: "鷲野 美咲", voice: "Kojima Chiaki" },
+      { name: "Kirishima Tamie", jp: "キリシマ 民恵", voice: "Amagaki Waka" },
+      { name: "Itazaki Kaori", jp: "板崎 かおり", voice: "Iwaizumi Mai" },
+      { name: "Shigehara Satsuki", jp: "重原 さつき", voice: "Dynamite Ami" },
+    ],
+    links: [
+      { label: "VNDB", href: "https://vndb.org/v4572" },
+      { label: "Official site (archived)", href: "https://web.archive.org/web/20090220012636/http://www.0verflow.com/html/products/lpon/index.html" },
+      { label: "Wikipedia (ja)", href: "https://ja.wikipedia.org/wiki/%E3%82%89%E3%80%9C%E3%81%98%E3%83%BBPonPon" },
+    ],
+    detect: ["MAIN.EXE", "MAINSYS.INI", "PACK/SCRIPT.DAT"],
+    files: [
+      { file: "PACK/SCRIPT.DAT", holds: "Compiled scripts (.OBJ)", count: "241", size: "0.8 MB" },
+      { file: "PACK/GRAPHIC.DAT", holds: "Backgrounds, characters, event pictures, animations", count: "703", size: "279 MB" },
+      { file: "PACK/SOUND.DAT", holds: "Voices and sound effects (ADPCM), MIDI music", count: "4,400", size: "121 MB" },
+      { file: "MAINSYS.INI", holds: "Settings, default names, fonts", count: "1", size: "4 KB" },
+    ],
+    works: [
+      "Runs its compiled scripts on a reimplemented script machine; automated tests play two published walkthroughs to twelve endings, with their epilogues and staff roll",
+      "The original title, the hospital map and the heart menu",
+      "Layered scenes with animated mouths, and every transition of the original",
+      "Voices for each character, with the original's switches to hear only the ones you want",
+      "MIDI music through a bundled SoundFont, and sound effects",
+      "The hero's names and the original's options, such as PonPon mode, at a new game and in Settings → Game",
+      "CG gallery, music room and scene replay, read from the game's own extras scripts and the original's saves",
+      "The playthrough count that some of Kirishima's scenes need, taken from the original's automatic save",
+      "Translation mods: the text in another language, voices kept",
+    ],
+    missing: [
+      "The MIDI music sounds close to, not exactly like, the original's synthesizer",
+      "Satsuki's and the head nurse's endings are not yet checked by the tests",
+      "Saves made with the original program cannot be loaded",
+    ],
+    shots: [
+      { src: "/games/large-ponpon/calendar.webp", alt: "The calendar shown at the start of a day", caption: "The calendar between days" },
+      { src: "/games/large-ponpon/bookstore.webp", alt: "A character in a bookshop, with a message", caption: "Characters, voices and the original message window" },
+      { src: "/games/large-ponpon/home.webp", alt: "The hero's living room, with a message", caption: "Back home at the end of the day" },
+      { src: "/games/large-ponpon/map.webp", alt: "The map of the hospital and the town", caption: "The original map" },
     ],
   },
 ];

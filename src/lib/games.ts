@@ -52,7 +52,7 @@ export const GAMES: Game[] = [
     summary:
       "Kei finds it easier to talk to people online than face to face. Every night he chats with EVE, until he finds out " +
       "she is his classmate Midori, who has fallen for his online self, A,W. Set in the same world as School Days.",
-    cover: "/img/game.png",
+    cover: "/games/pure-mail/midori.webp",
     sheet: [
       { label: "Title", value: "PureMail -ピュアメール-" },
       { label: "Developer", value: "0verflow (オーバーフロー)" },
@@ -119,9 +119,13 @@ export const GAMES: Game[] = [
     ],
     shots: [
       { src: "/games/pure-mail/title.webp", alt: "Pure Mail's title screen in VNRevival", caption: "The original title screen" },
-      { src: "/games/pure-mail/prologue.webp", alt: "The hero's room in the prologue, with a message", caption: "The prologue" },
-      { src: "/games/pure-mail/chat.webp", alt: "A chat with EVE on the in-game PC", caption: "Chatting with EVE on the in-game PC" },
-      { src: "/img/game.png", alt: "Pure Mail running in VNRevival", caption: "Characters, voices and the original timings" },
+      { src: "/img/game.png", alt: "Kei's sister Ai in his room, in the original message window", caption: "The prologue, in the original message window" },
+      { src: "/games/pure-mail/street.webp", alt: "Ai on the way to school, speaking in the message window", caption: "Each speaker's name and colour" },
+      { src: "/games/pure-mail/midori.webp", alt: "Midori in the classroom, speaking in green", caption: "Midori at school" },
+      { src: "/games/pure-mail/choice.webp", alt: "A choice of two answers to Midori, in the original's frames", caption: "Choices in the original's frames" },
+      { src: "/games/pure-mail/chat.webp", alt: "A chat with EVE on the in-game PC, with a message below it", caption: "Chatting with EVE on the in-game PC" },
+      { src: "/games/pure-mail/mail.webp", alt: "The in-game PC announcing a mail from EVE", caption: "A mail from EVE" },
+      { src: "/img/history.png", alt: "The original's history over the scene, with its bar", caption: "The original's history, with voices" },
     ],
   },
   {
@@ -138,7 +142,7 @@ export const GAMES: Game[] = [
     summary:
       "Ayumu's girlfriend Rurika comes back early from Paris, pregnant, and leaves after a fight. He finds her in a maternity " +
       "ward, where he also meets his childhood friend Yukari and Touri, a married patient. Overflow's first game, set in the same world as Pure Mail.",
-    cover: "/games/large-ponpon/bookstore.webp",
+    cover: "/games/large-ponpon/rurika.webp",
     sheet: [
       { label: "Title", value: "ら～じPonPon (Large PonPon)" },
       { label: "Developer", value: "0verflow (オーバーフロー)" },
@@ -207,10 +211,14 @@ export const GAMES: Game[] = [
       "Speaker names are shown without their 【】, and a page too tall for the original window gets VNRevival's",
     ],
     shots: [
+      { src: "/games/large-ponpon/title.webp", alt: "Large PonPon's title screen in VNRevival", caption: "The original title screen" },
       { src: "/games/large-ponpon/calendar.webp", alt: "The calendar shown at the start of a day", caption: "The calendar between days" },
-      { src: "/games/large-ponpon/bookstore.webp", alt: "A character in a bookshop, with a message", caption: "Characters, voices and the original message window" },
-      { src: "/games/large-ponpon/home.webp", alt: "The hero's living room, with a message", caption: "Back home at the end of the day" },
+      { src: "/games/large-ponpon/bookstore.webp", alt: "Kaori in a bookshop, with a line in the message window", caption: "The original message window" },
+      { src: "/games/large-ponpon/rurika.webp", alt: "Rurika sitting up in her hospital bed, with a message", caption: "Rurika in the maternity ward" },
+      { src: "/games/large-ponpon/yukari.webp", alt: "Yukari on the hospital roof at dusk, with a message", caption: "Yukari on the roof" },
+      { src: "/games/large-ponpon/misaki.webp", alt: "Misaki in the waiting room, with a message", caption: "Misaki in the waiting room" },
       { src: "/games/large-ponpon/map.webp", alt: "The map of the hospital and the town", caption: "The original map" },
+      { src: "/games/large-ponpon/heart.webp", alt: "The heart menu, with each heroine's hearts", caption: "The heart menu" },
     ],
   },
 ];

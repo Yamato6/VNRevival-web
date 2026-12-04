@@ -129,9 +129,9 @@ export const GAMES: Game[] = [
     year: 1999,
     edition: "CD edition",
     engine: "Overflow MAIN.EXE",
-    status: "wip",
-    statusLabel: "Playable",
-    statusNote: "Playable on its original scripts; tests play it to twelve endings. Its MIDI music sounds close to, not exactly like, the original.",
+    status: "ok",
+    statusLabel: "Complete",
+    statusNote: "Every engine function is implemented and checked against the original program, and tests play it to every ending. Its MIDI music sounds close to, not exactly like, the original.",
     summary:
       "Ayumu's girlfriend Rurika comes back early from Paris, pregnant, and leaves after a fight. He finds her in a maternity " +
       "ward, where he also meets his childhood friend Yukari and Touri, a married patient. Overflow's first game, set in the same world as Pure Mail.",
@@ -185,7 +185,8 @@ export const GAMES: Game[] = [
       { file: "MAINSYS.INI", holds: "Settings, default names, fonts", count: "1", size: "4 KB" },
     ],
     works: [
-      "Runs its compiled scripts on a reimplemented script machine; automated tests play two published walkthroughs to twelve endings, with their epilogues and staff roll",
+      "Runs its compiled scripts on a reimplemented script machine; automated tests play two published walkthroughs to every ending (Satsuki's over four playthroughs in a row), with their epilogues and staff roll",
+      "The original's message window, choices and log, with each character's text colour, speed and size",
       "The original title, the hospital map and the heart menu",
       "Layered scenes with animated mouths, and every transition of the original",
       "Voices for each character, with the original's switches to hear only the ones you want",
@@ -197,8 +198,9 @@ export const GAMES: Game[] = [
     ],
     missing: [
       "The MIDI music sounds close to, not exactly like, the original's synthesizer",
-      "Satsuki's and the head nurse's endings are not yet checked by the tests",
-      "Saves made with the original program cannot be loaded",
+      "VNRevival's own load, save, extras and options screens stand in for the original's",
+      "Saves made with the original program cannot be loaded; its progress (gallery, scenes, playthroughs) is read",
+      "Lines break by VNRevival's rules, not the original's",
     ],
     shots: [
       { src: "/games/large-ponpon/calendar.webp", alt: "The calendar shown at the start of a day", caption: "The calendar between days" },

@@ -6,7 +6,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "0.7.0";
+const FALLBACK = "0.8.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
@@ -37,7 +37,7 @@ const roadmap = [
   { s: "done", t: "Overflow formats in VNTools-rs", d: "OverflowADV2 and Large PonPon's engine: images, audio, MIDI music, script bytecode and Indeo 5 video." },
   { s: "done", t: "Runtime core", d: "Window, rendering, input, Japanese text, audio mixing and headless runs for tests." },
   { s: "done", t: "Pure Mail complete", d: "Every engine function and effect, checked against the original program." },
-  { s: "done", t: "Large PonPon", d: "Overflow's first engine (1999): playable, with its map, heart menu, MIDI music and extras." },
+  { s: "done", t: "Large PonPon complete", d: "Overflow's first engine (1999): every engine function, checked against the original program, and every ending played by the tests." },
   { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
   { s: "now", t: "Mods and translations", d: "Translations of the game text are in; replacing pictures and sounds is next." },
   { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },

@@ -128,12 +128,17 @@
   const fileName = (v, key) => `VNRevival-${v}-${PACKAGES[key].suffix}`;
   const directUrl = (v, key) => `https://github.com/${REPO}/releases/download/v${v}/${fileName(v, key)}`;
   const mb = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;
+  // The API's URLs are used only when they point where they should: visitors run these downloads.
+  const DOWNLOADS = `https://github.com/${REPO}/releases/download/`;
+  const RELEASES = `https://github.com/${REPO}/releases/`;
+  const within = (u, prefix) => typeof u === "string" && u.startsWith(prefix);
+  const downloadUrl = (asset, v, key) => (asset && within(asset.browser_download_url, DOWNLOADS) ? asset.browser_download_url : directUrl(v, key));
 
   const applyRelease = (version, assets) => {
     document.querySelectorAll("[data-pkg]").forEach((a) => {
       const key = a.dataset.pkg;
       const asset = assets && assets.find((x) => x.name.endsWith(PACKAGES[key].suffix));
-      a.href = asset ? asset.browser_download_url : directUrl(version, key);
+      a.href = downloadUrl(asset, version, key);
       const name = a.querySelector("code");
       if (name) name.textContent = asset ? asset.name : fileName(version, key);
       const size = a.querySelector("[data-size]");
@@ -145,7 +150,7 @@
     const primary = document.querySelector("[data-primary-download]");
     if (primary && os) {
       const asset = assets && assets.find((x) => x.name.endsWith(PACKAGES[os].suffix));
-      primary.href = asset ? asset.browser_download_url : directUrl(version, os);
+      primary.href = downloadUrl(asset, version, os);
       primary.querySelector("[data-primary-label]").textContent = `Download for ${OS_LABEL[os]}`;
       primary.querySelector("small").textContent = `v${version} · ${fileName(version, os).split("-").slice(2).join("-")}`;
       document.querySelector(`[data-pkg="${os}"]`)?.classList.add("is-yours");
@@ -162,7 +167,10 @@
         applyRelease(version, rel.assets || []);
         if (meta && rel.published_at) {
           const date = new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-          meta.innerHTML = `Latest release <a href="${rel.html_url}">v${version}</a>, published ${date}.`;
+          const link = document.createElement("a");
+          link.href = within(rel.html_url, RELEASES) ? rel.html_url : `${RELEASES}latest`;
+          link.textContent = `v${version}`;
+          meta.replaceChildren("Latest release ", link, `, published ${date}.`);
         }
       })
       .catch(() => {

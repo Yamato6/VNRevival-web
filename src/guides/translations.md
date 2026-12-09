@@ -17,7 +17,7 @@ install it in VNRevival. You do not need to know how to program.
   computer: the folder that holds `PMAIL.EXE` and `PACK/`. The text is
   in `PACK/SCRIPT.DAT`.
 * **[VNRevival](/#download) 0.5.0 or newer**, to play the translation
-  (0.6.0 or newer for Large PonPon).
+  (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text. There are no ready-made downloads of it yet; it is
   built with Rust in one command:
@@ -238,3 +238,13 @@ VNTools-rs can also export the text of **Large PonPon**, with
 and newer load them like Pure Mail's: a folder with `mod.json` and the
 PO files, in the mods folder that *Settings → Game* shows for Large
 PonPon.
+
+It exports the text of **果てしなく青い、この空の下で…。** too, from
+`DATA2.TCD` in the game's folder, with `vntools tcd3 text export` and
+`vntools tcd3 text check` (645 files, 27 911 texts: messages, speaker
+names and choices). Ruby, emphasis dots and the game's inline commands
+such as `@CR` are explained in the
+[topcat-tcd3 guide](/vntools/topcat-tcd3/#translating). The speaker
+names are translated once, in `init.po`, so its `mod.json` needs no
+`names`. VNRevival 0.10.0 and newer load it from the mods folder that
+*Settings → Game* shows for 果てしなく青い.

@@ -34,7 +34,7 @@ const downloads = [
 ];
 
 const roadmap = [
-  { s: "done", t: "Overflow formats in VNTools-rs", d: "OverflowADV2 and Large PonPon's engine: images, audio, MIDI music, script bytecode and Indeo 5 video." },
+  { s: "done", t: "Formats in VNTools-rs", d: "OverflowADV2, Large PonPon's engine and TOPCAT's TCD3: packs, images, audio, MIDI music, script bytecode, and Indeo 5 and MPEG-1 video." },
   { s: "done", t: "Runtime core", d: "Window, rendering, input, Japanese text, audio mixing and headless runs for tests." },
   { s: "done", t: "Pure Mail complete", d: "Every engine function and effect, checked against the original program." },
   { s: "done", t: "Large PonPon complete", d: "Overflow's first engine (1999): every engine function, checked against the original program, and every ending played by the tests." },
@@ -116,7 +116,7 @@ const download = (
         <div>
           <h2>Supported games</h2>
           <p>
-            One engine at a time, starting with Overflow's two engines. Would you like a game supported?
+            One engine at a time: Overflow's two engines, then TOPCAT's. Would you like a game supported?
             Open a <a href={`${GITHUB.vnrevival}/issues/new/choose`}>game request</a>.
           </p>
         </div>
@@ -173,7 +173,7 @@ const download = (
         </div>
       </div>
       <ol class="steps">
-        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon.</MessageWindow></li>
+        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い.</MessageWindow></li>
         <li><MessageWindow name="2 · Translate">Fill them in with Poedit or any PO editor, and let <code>vntools</code> check the placeholders and your progress.</MessageWindow></li>
         <li><MessageWindow name="3 · Play">Add a <code>mod.json</code>, drop the folder into VNRevival's mods folder and choose it in <em>Settings → Game</em>.</MessageWindow></li>
       </ol>

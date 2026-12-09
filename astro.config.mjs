@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { unified } from "@astrojs/markdown-remark";
 import remarkRepoLinks from "./src/lib/remark-repo-links.mjs";
 
 // Served by GitHub Pages at https://yamato6.github.io/VNRevival-web/.
@@ -13,7 +14,8 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap()],
   markdown: {
-    remarkPlugins: [[remarkRepoLinks, { base }]],
+    // remark/rehype rather than the default Sätteri, for the plugin below.
+    processor: unified({ remarkPlugins: [[remarkRepoLinks, { base }]] }),
     shikiConfig: { theme: "css-variables", wrap: false },
   },
 });

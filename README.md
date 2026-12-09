@@ -37,7 +37,7 @@ every Monday, or by hand from *Actions → Deploy → Run workflow*).
 
 ## Running it locally
 
-Requires Node.js 20.3 or newer. The repositories are looked for next to
+Requires Node.js 22.23.4 or newer. The repositories are looked for next to
 this one (`../VNRevival`, `../VNTools-rs`); set `DOCS_ROOT` to the
 folder that holds them if they are elsewhere.
 

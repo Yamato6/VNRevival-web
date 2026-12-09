@@ -1,7 +1,7 @@
 // Copies the pictures the site shows from the project repositories into public/img.
 // The repositories are found under DOCS_ROOT (default: the parent folder, where
 // VNRevival and VNTools-rs are checked out next to this one).
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,10 +30,16 @@ for (const [from, to] of Object.entries(files)) {
     missing++;
     continue;
   }
+  // Only plain files: a link could publish any file of the machine that builds the site.
+  if (!lstatSync(src).isFile()) {
+    console.error(`sync-assets: ${src} is not a regular file`);
+    missing++;
+    continue;
+  }
   copyFileSync(src, join(out, to));
 }
 if (missing) {
-  console.error(`sync-assets: ${missing} file(s) missing. Is DOCS_ROOT (${root}) the folder that holds VNRevival/?`);
+  console.error(`sync-assets: ${missing} file(s) missing or not regular files. Is DOCS_ROOT (${root}) the folder that holds VNRevival/?`);
   process.exit(1);
 }
 console.log(`sync-assets: ${Object.keys(files).length} pictures from ${vnr}`);

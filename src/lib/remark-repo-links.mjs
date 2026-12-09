@@ -5,9 +5,11 @@
 // - short inline code does not wrap;
 // - the leading "# Title", a hand-written table of contents and paragraphs
 //   that link to this website are dropped,
-//   because the page layout already covers them.
+//   because the page layout already covers them;
+// - raw HTML is dropped and links may only use http, https or mailto, so the
+//   other repositories' Markdown can never run script on this site.
 import { posix, relative, sep } from "node:path";
-import { visit } from "unist-util-visit";
+import { SKIP, visit } from "unist-util-visit";
 import { PAGES, REPOS } from "./docs.mjs";
 
 function locate(filePath) {
@@ -28,6 +30,8 @@ const isTocList = (node) =>
 
 // Longest inline code kept on one line; longer code (paths, commands) may wrap.
 const SHORT_CODE = 24;
+
+const SAFE_SCHEMES = new Set(["http", "https", "mailto"]);
 
 export default function remarkRepoLinks({ base = "/" } = {}) {
   const prefix = base.replace(/\/$/, "");
@@ -52,6 +56,20 @@ export default function remarkRepoLinks({ base = "/" } = {}) {
     visit(tree, "inlineCode", (node) => {
       if (node.value.length <= SHORT_CODE) {
         node.data = { ...node.data, hProperties: { ...node.data?.hProperties, className: ["nowrap"] } };
+      }
+    });
+
+    const name = file.path ?? "Markdown";
+    visit(tree, "html", (node, index, parent) => {
+      console.warn(`remark-repo-links: dropped raw HTML in ${name}: ${node.value.slice(0, 60)}`);
+      parent.children.splice(index, 1);
+      return [SKIP, index];
+    });
+    visit(tree, ["link", "definition"], (node) => {
+      const scheme = /^\s*([a-z][a-z0-9+.-]*):/i.exec(node.url ?? "")?.[1].toLowerCase();
+      if (scheme && !SAFE_SCHEMES.has(scheme)) {
+        console.warn(`remark-repo-links: dropped a ${scheme}: link in ${name}`);
+        node.url = "#";
       }
     });
 

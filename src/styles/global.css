@@ -1,25 +1,25 @@
 /* VNRevival site — paper, ink and a vermilion seal, taken from the project's banner. */
 
 :root {
-  --paper: #f6eee2;
-  --paper-2: #efe4d2;
-  --paper-3: #e6d8c2;
-  --ink: #1b1d36;
-  --ink-2: #3f3e55;
-  --muted: #6b6578;
-  --line: rgba(27, 29, 54, 0.14);
-  --line-strong: rgba(27, 29, 54, 0.32);
-  --seal: #d4402b;
-  --seal-dark: #b13321;
+  --paper: light-dark(#f6eee2, #0d1020);
+  --paper-2: light-dark(#efe4d2, #141832);
+  --paper-3: light-dark(#e6d8c2, #1c2142);
+  --ink: light-dark(#1b1d36, #eee7da);
+  --ink-2: light-dark(#3f3e55, #cbc4b7);
+  --muted: light-dark(#6b6578, #9a94a6);
+  --line: light-dark(rgba(27, 29, 54, 0.14), rgba(238, 231, 218, 0.12));
+  --line-strong: light-dark(rgba(27, 29, 54, 0.32), rgba(238, 231, 218, 0.28));
+  --seal: light-dark(#d4402b, #e2533c);
+  --seal-dark: light-dark(#b13321, #f06a52);
   --seal-text: #fbf5ec;
-  --window: #1d2147;
+  --window: light-dark(#1d2147, #232a5c);
   --window-text: #f3ecdf;
   --window-name: #9cc3ff;
-  --code-bg: #1b1d36;
+  --code-bg: light-dark(#1b1d36, #070914);
   --code-text: #ece5d8;
-  --ok: #2f7d4f;
-  --wip: #b97a12;
-  --todo: #7a7486;
+  --ok: light-dark(#2f7d4f, #5fbf86);
+  --wip: light-dark(#b97a12, #e0a640);
+  --todo: light-dark(#7a7486, #8f899c);
   --shadow: 0 1px 0 rgba(27, 29, 54, 0.06), 0 12px 30px -18px rgba(27, 29, 54, 0.45);
 
   --serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
@@ -29,49 +29,18 @@
   --wrap: 1120px;
   --gutter: 20px;
   --radius: 4px;
-  color-scheme: light;
+  /* The colours follow color-scheme, set by the <meta name="color-scheme">
+     that the theme button changes (light dark = as the system). */
+  color-scheme: light dark;
 }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
 
+/* The shadow is not a colour, so it cannot use light-dark(). */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0d1020;
-    --paper-2: #141832;
-    --paper-3: #1c2142;
-    --ink: #eee7da;
-    --ink-2: #cbc4b7;
-    --muted: #9a94a6;
-    --line: rgba(238, 231, 218, 0.12);
-    --line-strong: rgba(238, 231, 218, 0.28);
-    --seal: #e2533c;
-    --seal-dark: #f06a52;
-    --window: #232a5c;
-    --code-bg: #070914;
-    --ok: #5fbf86;
-    --wip: #e0a640;
-    --todo: #8f899c;
-    --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8);
-    color-scheme: dark;
-  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) { --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8); }
 }
-:root[data-theme="dark"] {
-  --paper: #0d1020;
-  --paper-2: #141832;
-  --paper-3: #1c2142;
-  --ink: #eee7da;
-  --ink-2: #cbc4b7;
-  --muted: #9a94a6;
-  --line: rgba(238, 231, 218, 0.12);
-  --line-strong: rgba(238, 231, 218, 0.28);
-  --seal: #e2533c;
-  --seal-dark: #f06a52;
-  --window: #232a5c;
-  --code-bg: #070914;
-  --ok: #5fbf86;
-  --wip: #e0a640;
-  --todo: #8f899c;
-  --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8);
-  color-scheme: dark;
-}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8); }
 
 *,
 *::before,
@@ -307,7 +276,8 @@ kbd {
 @media (max-width: 880px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .lightbox { border: 0; padding: 0; background: transparent; max-width: min(1280px, 94vw); }
-.lightbox::backdrop { background: rgba(8, 10, 22, 0.86); }
+.lightbox::backdrop { background: rgba(8, 10, 22, 0.86); overflow: hidden; overscroll-behavior: contain; }
+.lightbox:modal { overscroll-behavior: contain; }
 .lightbox img { border-radius: 4px; }
 .lightbox form { position: absolute; top: 8px; right: 8px; }
 .lightbox button { background: rgba(0, 0, 0, 0.6); color: #fff; border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }

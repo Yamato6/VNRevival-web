@@ -14,21 +14,36 @@
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+    remove(k) { try { localStorage.removeItem(k); } catch { /* private mode */ } },
   };
 
   // ---- theme ----
-  const root = document.documentElement;
-  const saved = store.get("theme");
-  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  // No stored value follows the system; "light" or "dark" pins one. The CSS
+  // reads <meta name="color-scheme">, and the browser's bar follows theme-color.
+  const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const pinned = (v) => (v === "light" || v === "dark" ? v : null);
+  const applyTheme = (theme) => {
+    if (schemeMeta) schemeMeta.content = theme || "light dark";
+    document.querySelectorAll('meta[name="theme-color"][data-scheme]').forEach((m) => {
+      const own = m.dataset.scheme;
+      m.media = theme ? (theme === own ? "all" : "not all") : `(prefers-color-scheme: ${own})`;
+    });
+  };
+  applyTheme(pinned(store.get("theme")));
   document.querySelectorAll(".theme-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === "dark"
-        : matchMedia("(prefers-color-scheme: dark)").matches;
-      root.dataset.theme = dark ? "light" : "dark";
-      store.set("theme", root.dataset.theme);
+      const system = systemDark.matches ? "dark" : "light";
+      const shown = pinned(store.get("theme")) || pinned(schemeMeta?.content) || system;
+      const target = shown === "dark" ? "light" : "dark";
+      // Going back to the system's own scheme undoes the choice rather than pinning it.
+      if (target === system) store.remove("theme");
+      else store.set("theme", target);
+      applyTheme(target === system ? null : target);
     });
   });
+  // A change made in another tab.
+  addEventListener("storage", (e) => { if (e.key === "theme") applyTheme(pinned(e.newValue)); });
 
   // ---- mobile menu ----
   const menu = document.querySelector(".menu-toggle");
@@ -92,7 +107,10 @@
         box.showModal();
       });
     });
-    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    // closedby="any" closes it on a click outside; this does the same where it is not supported (Safari).
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    }
   }
 
   // ---- downloads: detect the system and read the latest release ----
@@ -170,8 +188,12 @@
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          links.forEach((a) => a.classList.remove("active"));
-          byId.get(e.target.id)?.classList.add("active");
+          const current = byId.get(e.target.id);
+          links.forEach((a) => {
+            a.classList.toggle("active", a === current);
+            if (a === current) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
         });
       },
       { rootMargin: "-80px 0px -70% 0px" }

@@ -30,6 +30,8 @@ export interface Game {
   links: { label: string; href: string }[];
   /** What the game's folder must hold for VNRevival to recognise it. */
   detect: string[];
+  /** The VNTools-rs page that documents the engine's formats. */
+  formats: string;
   /** The data files of the supported edition. */
   files: { file: string; holds: string; count: string; size: string }[];
   works: string[];
@@ -90,6 +92,7 @@ export const GAMES: Game[] = [
       { label: "Official site (archived)", href: "https://web.archive.org/web/20180817190535/http://www.0verflow.com/html/products/puremail/index.html" },
       { label: "Wikipedia (ja)", href: "https://ja.wikipedia.org/wiki/PureMail_-%E3%83%94%E3%83%A5%E3%82%A2%E3%83%A1%E3%83%BC%E3%83%AB-" },
     ],
+    formats: "/vntools/overflow-adv2/formats/",
     detect: ["PMAIL.EXE", "OF_ADV2.INI", "PACK/SCRIPT.DAT"],
     files: [
       { file: "PACK/SCRIPT.DAT", holds: "Compiled scripts (.obj)", count: "385", size: "2.4 MB" },
@@ -184,6 +187,7 @@ export const GAMES: Game[] = [
       { label: "Official site (archived)", href: "https://web.archive.org/web/20090220012636/http://www.0verflow.com/html/products/lpon/index.html" },
       { label: "Wikipedia (ja)", href: "https://ja.wikipedia.org/wiki/%E3%82%89%E3%80%9C%E3%81%98%E3%83%BBPonPon" },
     ],
+    formats: "/vntools/overflow-lpp/formats/",
     detect: ["MAIN.EXE", "MAINSYS.INI", "PACK/SCRIPT.DAT"],
     files: [
       { file: "PACK/SCRIPT.DAT", holds: "Compiled scripts (.OBJ)", count: "241", size: "0.8 MB" },
@@ -273,6 +277,7 @@ export const GAMES: Game[] = [
       { label: "VNDB", href: "https://vndb.org/v1107" },
       { label: "Wikipedia (ja)", href: "https://ja.wikipedia.org/wiki/%E6%9E%9C%E3%81%A6%E3%81%97%E3%81%AA%E3%81%8F%E9%9D%92%E3%81%84%E3%80%81%E3%81%93%E3%81%AE%E7%A9%BA%E3%81%AE%E4%B8%8B%E3%81%A7%E2%80%A6%E3%80%82" },
     ],
+    formats: "/vntools/topcat-tcd3/formats/",
     detect: ["AO_VO.exe", "AO_VO.TSD", "DATA.TCD, DATA2.TCD, DATA3.TCD, DATA4.TCD"],
     files: [
       { file: "DATA2.TCD", holds: "Compiled scripts (.TCT)", count: "660", size: "2.1 MB" },
@@ -309,6 +314,99 @@ export const GAMES: Game[] = [
       { src: "/games/hateshinaku-aoi/narration.webp", alt: "A schoolgirl in front of the school, with narration in the side window", caption: "Narration, and the row of buttons below" },
       { src: "/games/hateshinaku-aoi/ai.webp", alt: "A schoolgirl in front of the school, with a line from Ai", caption: "Each speaker's name over the line" },
       { src: "/games/hateshinaku-aoi/choice.webp", alt: "A choice of two answers in the side window, on a country road", caption: "Choices in the window" },
+    ],
+  },
+  {
+    slug: "snow-radish",
+    title: "Snow Radish Vacation",
+    original: "Snowラディッシュバケーション!!",
+    developer: "0verflow",
+    year: 2001,
+    edition: "CD edition",
+    engine: "OverflowADV3",
+    status: "ok",
+    statusLabel: "Complete",
+    statusNote: "Every command its scripts use and every effect of the original's CPU module is implemented and checked against the original program; tests play a walkthrough to three endings and replay every scene.",
+    summary:
+      "Kagura and her mother Moegi run the Snow Radish, a drive-in by a road hardly anyone takes any more, deep in snow country. " +
+      "Over the winter holiday Moegi's sister Asagi brings her friends to stay, among them Tomaru, the cram-school teacher Kagura once had a crush on. " +
+      "The prequel to Summer Radish Vacation, set in the same world as School Days.",
+    cover: "/games/snow-radish/kagura.webp",
+    sheet: [
+      { label: "Title", value: "Snowラディッシュバケーション!! (Snow Radish Vacation!!)" },
+      { label: "Developer", value: "0verflow (オーバーフロー)" },
+      { label: "Publisher", value: "0verflow" },
+      { label: "First release", value: "28 December 2001, 1 CD" },
+      { label: "Other editions", value: "Download edition (24 July 2009)" },
+      { label: "Supported edition", value: "CD edition (OF_ADV3.EXE of December 2001)" },
+      { label: "Platform", value: "Windows" },
+      { label: "Resolution", value: "800 × 600, shown at 4:3 in any window; text drawn at the window's resolution" },
+      { label: "Language", value: "Japanese; fan translations load in VNRevival as mods" },
+      { label: "Voices", value: "Fully voiced" },
+      { label: "Play time", value: "Short (about 5 hours)" },
+      { label: "Age rating", value: "18+" },
+      { label: "Engine", value: "OverflowADV3 (OF_ADV3.EXE), with OverflowADV2's packs" },
+      { label: "Related", value: "Prequel to Summer Radish Vacation!! 1 and 2; same world as School Days" },
+    ],
+    staff: [
+      { role: "Scenario", names: "Mathers Numakichi" },
+      { role: "Script", names: "Kuzumi Takeyuki" },
+      { role: "Graphics", names: "Shizuki Kei, mashue" },
+      { role: "Music", names: "Fujiki Kazuhito" },
+      { role: "Programming", names: "A,W" },
+    ],
+    cast: [
+      { name: "Inou Kagura (protagonist)", jp: "伊能 神楽", voice: "Haruno Hiyori" },
+      { name: "Tomaru", jp: "止" },
+      { name: "Inou Moegi", jp: "伊能 萌葱", voice: "Shion Miyabi" },
+      { name: "Inou Asagi", jp: "伊能 浅葱", voice: "Ayase Mayu" },
+      { name: "Sawagoe Tomoe", jp: "沢越 巴", voice: "Morimoto Reona" },
+      { name: "Hazama Hatsuka", jp: "間 初花", voice: "Hinata Yura" },
+      { name: "Takatsukasa Arisu", jp: "鷹司 ありす", voice: "Kusayanagi Junko" },
+    ],
+    links: [
+      { label: "VNDB", href: "https://vndb.org/v7054" },
+      { label: "Official site (archived)", href: "https://web.archive.org/web/20120219184115/http://www.0verflow.com/html/products/snowradish/index.html" },
+    ],
+    formats: "/vntools/overflow-adv3/formats/",
+    detect: ["OF_ADV3.EXE or OF_ADV3.INI", "PACK/SCRIPT.DAT"],
+    files: [
+      { file: "PACK/SCRIPT.DAT", holds: "Compiled scripts (.obj)", count: "33", size: "0.4 MB" },
+      { file: "PACK/GRAPHIC.DAT", holds: "Backgrounds, event pictures, figures, animations, snow", count: "669", size: "109 MB" },
+      { file: "PACK/SOUND.DAT", holds: "Music and sound effects (ADPCM)", count: "123", size: "29 MB" },
+      { file: "PACK/VOICE.DAT", holds: "Voices (ADPCM)", count: "4,428", size: "118 MB" },
+      { file: "OF_ADV3.INI", holds: "Each speaker's name, font and colour", count: "1", size: "5 KB" },
+    ],
+    works: [
+      "Boots like the original and runs its compiled scripts on a reimplemented script machine; automated tests play a published walkthrough to Kagura's happy ending and the two endings that branch from it, checking the map's clock at every visit, and replay every scene to its end",
+      "The original title, whose look changes once you have finished the game, after the opening's snow falling over the logo",
+      "The uniform select, each uniform shown under the pointer",
+      "The map, with the day, the clock, where each heroine is and how close you are to her, by mouse or with the arrow keys",
+      "Messages laid out as the original does: each speaker's style, size and wait marks, its line breaks and four lines a page, in its window with the button bar",
+      "The original's choice bars over the stage, with options picked before in green",
+      "Backgrounds, event pictures and figures with their tints, and mouths that move with the voice",
+      "Every transition, drawn as the original's CPU module draws it: dissolves, mosaic, slides, wipes and figures walking in",
+      "Music, effects and voices with the original's fades, at the game's own sound rate",
+      "The original's history: the current message in the middle, its bar, voices replayed with a click, and scrolling with the middle button",
+      "Scene replay from the scenes the original saved for itself, plus the opening and the staff roll; what was read and picked is taken from the original's SAVE folder",
+      "Translation mods: messages, speakers' names, choices and section titles in another language, voices kept",
+    ],
+    missing: [
+      "Saves made with the original program (SAVEALnn.SAV) cannot be loaded; what you read and picked in it is imported, and opens the scenes you reached",
+      "The original's gallery and music room could never be reached, so the extras are VNRevival's, filled in as you play",
+      "The original title shows only with System → At start set to it; otherwise VNRevival's menu stands in for it",
+      "Text is typed at VNRevival's text speed in the font chosen in its settings; larger text takes more pages of the original window",
+      "A translation keeps only its line breaks and wraps between words: the original's inline commands apply to Japanese text only",
+    ],
+    shots: [
+      { src: "/games/snow-radish/title.webp", alt: "Snow Radish Vacation's title screen in VNRevival", caption: "The original title screen" },
+      { src: "/games/snow-radish/uniform.webp", alt: "Three uniforms to choose from, under PLEASE SELECT UNIFORM", caption: "The uniform select" },
+      { src: "/games/snow-radish/kagura.webp", alt: "Kagura in her uniform in front of the snowy drive-in", caption: "Kagura at the Snow Radish" },
+      { src: "/games/snow-radish/message.webp", alt: "A line from Kagura in the message window, over a snowy sky", caption: "The original message window" },
+      { src: "/games/snow-radish/choice.webp", alt: "A choice of two answers as bars over Kagura", caption: "Choices as bars over the stage" },
+      { src: "/games/snow-radish/map.webp", alt: "The map of the drive-in, with the day, the clock and a lit room", caption: "The map, with the day and the clock" },
+      { src: "/games/snow-radish/moegi.webp", alt: "Kagura's mother Moegi in a bedroom, with a line in the message window", caption: "Moegi, Kagura's mother" },
+      { src: "/games/snow-radish/history.webp", alt: "The original's history over the snowy sky, with its bar of buttons", caption: "The original's history" },
     ],
   },
 ];

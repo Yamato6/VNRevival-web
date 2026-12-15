@@ -17,7 +17,8 @@ install it in VNRevival. You do not need to know how to program.
   computer: the folder that holds `PMAIL.EXE` and `PACK/`. The text is
   in `PACK/SCRIPT.DAT`.
 * **[VNRevival](/#download) 0.5.0 or newer**, to play the translation
-  (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い).
+  (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い,
+  1.0.0 or newer for Snow Radish Vacation).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text. There are no ready-made downloads of it yet; it is
   built with Rust in one command:
@@ -248,3 +249,14 @@ such as `@CR` are explained in the
 names are translated once, in `init.po`, so its `mod.json` needs no
 `names`. VNRevival 0.10.0 and newer load it from the mods folder that
 *Settings → Game* shows for 果てしなく青い.
+
+And it exports the text of **Snow Radish Vacation**, from the same
+`PACK/SCRIPT.DAT` as Pure Mail's, with `vntools adv3 text export` and
+`vntools adv3 text check` (30 files, 13 409 texts: messages, speaker
+names, choices and the titles of the sections, which are also the names
+of the scenes in the extras). The game's inline commands only apply to
+Japanese text: a translation is shown as written, keeps its line breaks
+and wraps between words, as the [manual](/manual/#translations)
+explains. Its `mod.json` needs no `names` either. VNRevival 1.0.0 and
+newer load it from `mods/adv3-snow-radish-vacation/`, the folder that
+*Settings → Game* shows for Snow Radish Vacation.

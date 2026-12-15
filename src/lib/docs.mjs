@@ -84,6 +84,22 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for the file formats of Overflow's first engine.",
   },
   {
+    file: "VNTools-rs/overflow-adv3/README.md",
+    path: "/vntools/overflow-adv3/",
+    section: "vntools",
+    crumbs: ["VNTools-rs", "overflow-adv3"],
+    title: "overflow-adv3",
+    description: "Readers for OverflowADV3, the engine of Snow Radish Vacation: scripts, images, audio, saves and the script machine.",
+  },
+  {
+    file: "VNTools-rs/overflow-adv3/FORMATS.md",
+    path: "/vntools/overflow-adv3/formats/",
+    section: "vntools",
+    crumbs: ["VNTools-rs", "overflow-adv3"],
+    title: "OverflowADV3 formats",
+    description: "Reverse-engineering notes for OverflowADV3: its file formats, script machine, message window, transitions and screens.",
+  },
+  {
     file: "VNTools-rs/topcat-tcd3/README.md",
     path: "/vntools/topcat-tcd3/",
     section: "vntools",

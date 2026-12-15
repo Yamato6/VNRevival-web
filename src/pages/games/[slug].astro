@@ -95,8 +95,8 @@ const { game } = Astro.props as { game: Game };
         <div>
           <h2>What is inside</h2>
           <p>
-            VNRevival reads these files straight from your copy. Their formats are worked out and documented in
-            <a href={url("/vntools/overflow-adv2/formats/")}>VNTools-rs</a>.
+            VNRevival reads these files straight from your copy. Their formats are worked out and documented in{" "}
+            <a href={url(game.formats)}>VNTools-rs</a>.
           </p>
         </div>
       </div>

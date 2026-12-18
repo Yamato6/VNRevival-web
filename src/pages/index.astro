@@ -6,7 +6,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "1.0.0";
+const FALLBACK = "1.1.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
@@ -34,12 +34,13 @@ const downloads = [
 ];
 
 const roadmap = [
-  { s: "done", t: "Formats in VNTools-rs", d: "OverflowADV2 and ADV3, Large PonPon's engine and TOPCAT's TCD3: packs, images, audio, MIDI music, script bytecode, and Indeo 5 and MPEG-1 video." },
+  { s: "done", t: "Formats in VNTools-rs", d: "OverflowADV2 and ADV3, Large PonPon's engine, Overflow's modular MainSystem and TOPCAT's TCD3: packs, images, audio, MIDI music, script bytecode, and Indeo 5 and MPEG-1 video." },
   { s: "done", t: "Runtime core", d: "Window, rendering, input, Japanese text, audio mixing and headless runs for tests." },
   { s: "done", t: "Pure Mail complete", d: "Every engine function and effect, checked against the original program." },
   { s: "done", t: "Large PonPon complete", d: "Overflow's first engine (1999): every engine function, checked against the original program, and every ending played by the tests." },
   { s: "done", t: "果てしなく青い complete", d: "TOPCAT's TCD3 engine: every command the scripts use, checked against the original program, with its own screens and vertical text, and every ending played by the tests." },
   { s: "done", t: "Snow Radish Vacation complete", d: "OverflowADV3: every command the scripts use and every effect of the original's CPU module, checked against the original program, with its own title, map and history." },
+  { s: "done", t: "妹でいこう！ complete", d: "Overflow's modular MainSystem: every command the scripts use, checked against the original program, with its own title, message window and backlog, and every heroine's ending played by the tests." },
   { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
   { s: "now", t: "Mods and translations", d: "Translations of the game text are in; replacing pictures and sounds is next." },
   { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
@@ -51,7 +52,7 @@ const download = (
 ---
 <Base
   title="VNRevival"
-  description="VNRevival plays old visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, 果てしなく青い and Snow Radish Vacation today."
+  description="VNRevival plays old visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, 果てしなく青い, Snow Radish Vacation and 妹でいこう！ today."
   current="home"
 >
   <section class="hero">
@@ -117,7 +118,7 @@ const download = (
         <div>
           <h2>Supported games</h2>
           <p>
-            One engine at a time: Overflow's three engines and TOPCAT's. Would you like a game supported?
+            One engine at a time: Overflow's four engines and TOPCAT's. Would you like a game supported?
             Open a <a href={`${GITHUB.vnrevival}/issues/new/choose`}>game request</a>.
           </p>
         </div>
@@ -174,7 +175,7 @@ const download = (
         </div>
       </div>
       <ol class="steps">
-        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い, 13 409 for Snow Radish Vacation.</MessageWindow></li>
+        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い, 13 409 for Snow Radish Vacation, 202 120 for 妹でいこう！.</MessageWindow></li>
         <li><MessageWindow name="2 · Translate">Fill them in with Poedit or any PO editor, and let <code>vntools</code> check the placeholders and your progress.</MessageWindow></li>
         <li><MessageWindow name="3 · Play">Add a <code>mod.json</code>, drop the folder into VNRevival's mods folder and choose it in <em>Settings → Game</em>.</MessageWindow></li>
       </ol>
@@ -182,7 +183,7 @@ const download = (
     </div>
   </section>
 
-  <section class="section" id="download">
+  <section class="section" id="download" data-fallback={FALLBACK}>
     <div class="wrap">
       <div class="section-head">
         <span class="num">06 — Download</span>

@@ -3,7 +3,6 @@
   "use strict";
 
   const REPO = "Yamato6/VNRevival";
-  const FALLBACK_VERSION = "0.10.0";
   const PACKAGES = {
     windows: { suffix: "windows-x64.zip" },
     macos: { suffix: "macos.dmg" },
@@ -157,7 +156,11 @@
     }
   };
 
-  if (document.querySelector("[data-pkg]") || document.querySelector("[data-version]")) {
+  // The version the page was built with (FALLBACK in index.astro), used until
+  // GitHub answers and when it cannot be reached.
+  const fallback = document.querySelector("[data-fallback]");
+  const FALLBACK_VERSION = fallback && fallback.dataset.fallback;
+  if (FALLBACK_VERSION) {
     applyRelease(FALLBACK_VERSION, null);
     const meta = document.querySelector("[data-release-meta]");
     fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })

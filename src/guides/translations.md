@@ -18,7 +18,7 @@ install it in VNRevival. You do not need to know how to program.
   in `PACK/SCRIPT.DAT`.
 * **[VNRevival](/#download) 0.5.0 or newer**, to play the translation
   (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い,
-  1.0.0 or newer for Snow Radish Vacation).
+  1.0.0 or newer for Snow Radish Vacation, 1.1.0 or newer for 妹でいこう！).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text. There are no ready-made downloads of it yet; it is
   built with Rust in one command:
@@ -250,7 +250,7 @@ names are translated once, in `init.po`, so its `mod.json` needs no
 `names`. VNRevival 0.10.0 and newer load it from the mods folder that
 *Settings → Game* shows for 果てしなく青い.
 
-And it exports the text of **Snow Radish Vacation**, from the same
+It also exports the text of **Snow Radish Vacation**, from the same
 `PACK/SCRIPT.DAT` as Pure Mail's, with `vntools adv3 text export` and
 `vntools adv3 text check` (30 files, 13 409 texts: messages, speaker
 names, choices and the titles of the sections, which are also the names
@@ -260,3 +260,12 @@ and wraps between words, as the [manual](/manual/#translations)
 explains. Its `mod.json` needs no `names` either. VNRevival 1.0.0 and
 newer load it from `mods/adv3-snow-radish-vacation/`, the folder that
 *Settings → Game* shows for Snow Radish Vacation.
+
+And it exports the text of **妹でいこう！**, from `pack/SCRIPT.cmp` in
+the game's folder, with `vntools mainsystem text export` and
+`vntools mainsystem text check` (166 files, 202 120 texts: messages,
+the speaker's name of each message, and choices). The main characters'
+names are pictures in the original; when a name is translated,
+VNRevival writes it in their place, so its `mod.json` needs no `names`
+either. VNRevival 1.1.0 and newer load it from `mods/mainsystem/`, the
+folder that *Settings → Game* shows for 妹でいこう！.

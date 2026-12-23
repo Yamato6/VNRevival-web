@@ -18,7 +18,8 @@ install it in VNRevival. You do not need to know how to program.
   in `PACK/SCRIPT.DAT`.
 * **[VNRevival](/#download) 0.5.0 or newer**, to play the translation
   (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い,
-  1.0.0 or newer for Snow Radish Vacation, 1.1.0 or newer for 妹でいこう！).
+  1.0.0 or newer for Snow Radish Vacation, 1.1.0 or newer for 妹でいこう！,
+  1.2.0 or newer for ぷれじゃ〜ボックス).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text. There are no ready-made downloads of it yet; it is
   built with Rust in one command:
@@ -269,3 +270,17 @@ names are pictures in the original; when a name is translated,
 VNRevival writes it in their place, so its `mod.json` needs no `names`
 either. VNRevival 1.1.0 and newer load it from `mods/mainsystem/`, the
 folder that *Settings → Game* shows for 妹でいこう！.
+
+Last, it exports the text of **ぷれじゃ〜ボックス**, from `pack/SCRIPT.DAT`
+in the game's folder, with the same `vntools adv2 text export` and
+`vntools adv2 text check` as Pure Mail's (73 files, 20 781 texts:
+messages, speaker names, choices, the quiz's questions and answers and
+the typing game's words). A translation is shown as written, without
+the original's inline commands, and wraps between words. A word of the
+typing game written as `<漢字:かな>` is still shown as its kanji and
+typed as its reading; a word in Latin letters is typed letter by
+letter. In `mod.json`, `names` can give the hero's `surname` and `given`
+name, and under `pure_mail` the names of the Pure Mail side story, as
+the [manual](/manual/#translations) explains. VNRevival 1.2.0 and newer
+load it from `mods/pbox/`, the folder that *Settings → Game* shows for
+ぷれじゃ〜ボックス.

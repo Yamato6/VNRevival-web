@@ -8,13 +8,13 @@ import { REPOS } from "./lib/docs.mjs";
 const keepPath = ({ entry }: { entry: string }) => entry;
 
 const vnrevival = defineCollection({
-  loader: glob({ base: pathToFileURL(REPOS.VNRevival.dir + "/"), pattern: "docs/{MANUAL,DEVELOPING}.md", generateId: keepPath }),
+  loader: glob({ base: pathToFileURL(REPOS.VNRevival.dir + "/"), pattern: "docs/{MANUAL,DEVELOPING,ROADMAP,DECISIONS}.md", generateId: keepPath }),
 });
 
 const vntools = defineCollection({
   loader: glob({
     base: pathToFileURL(REPOS["VNTools-rs"].dir + "/"),
-    pattern: ["README.md", "{overflow-adv2,overflow-lpp,overflow-adv3,overflow-mainsystem,topcat-tcd3,indeo,mpeg1}/{README,FORMATS}.md", "vntools-po/README.md"],
+    pattern: ["README.md", "docs/{ROADMAP,DECISIONS}.md", "{overflow-adv2,overflow-lpp,overflow-adv3,overflow-mainsystem,topcat-tcd3,indeo,mpeg1}/{README,FORMATS}.md", "vntools-po/README.md"],
     generateId: keepPath,
   }),
 });

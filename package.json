@@ -20,6 +20,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "overrides": {
+    "css-select": "^7.0.0",
     "css-what": "^8.1.0"
   }
 }

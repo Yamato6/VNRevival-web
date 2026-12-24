@@ -423,6 +423,7 @@ th.num-col, td.num-col { text-align: right; white-space: nowrap; }
 .doc-hero { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
 .doc-hero h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); margin-bottom: 0.3em; }
 .doc-hero p { color: var(--ink-2); max-width: 44em; font-size: 1.08rem; margin: 0; }
+.doc-hero .aka { font-size: 0.92rem; color: var(--muted); margin: -0.2em 0 0.9em; }
 .doc-hero .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
 
 .doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }

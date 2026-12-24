@@ -47,14 +47,32 @@ const roadmap = [
   { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
 ];
 
+// What search engines are told about VNRevival itself.
+const jsonLd = {
+  "@type": "SoftwareApplication",
+  name: "VNRevival",
+  url: new URL(url("/"), Astro.site).href,
+  description: "A new engine that plays old Japanese visual novels made for Windows 98 from your own copy, on today's Windows, macOS and Linux.",
+  applicationCategory: "GameApplication",
+  operatingSystem: "Windows, macOS, Linux",
+  softwareVersion: FALLBACK,
+  license: "https://opensource.org/licenses/MIT",
+  downloadUrl: `${GITHUB.vnrevival}/releases/latest`,
+  sameAs: [GITHUB.vnrevival],
+  image: new URL(url("/img/banner.png"), Astro.site).href,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  about: GAMES.map((g) => ({ "@type": "VideoGame", name: g.title, alternateName: [g.original, ...g.aliases] })),
+};
+
 const download = (
   "M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"
 );
 ---
 <Base
   title="VNRevival"
-  description="VNRevival plays old visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, 果てしなく青い, Snow Radish Vacation, 妹でいこう！ and ぷれじゃ〜ボックス today."
+  description="VNRevival plays old Japanese visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, Hateshinaku Aoi (果てしなく青い), Snow Radish Vacation, Imouto de Ikou! (妹でいこう！) and Pleasure Box (ぷれじゃ〜ボックス) today."
   current="home"
+  jsonLd={jsonLd}
 >
   <section class="hero">
     <div class="wrap">

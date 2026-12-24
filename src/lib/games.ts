@@ -10,6 +10,8 @@ export interface Game {
   slug: string;
   title: string;
   original: string;
+  /** Other names people search the game by (VNDB's titles and aliases), for the page's title, description and data. */
+  aliases: string[];
   developer: string;
   year: number;
   edition: string;
@@ -44,6 +46,7 @@ export const GAMES: Game[] = [
     slug: "pure-mail",
     title: "Pure Mail",
     original: "ピュアメール",
+    aliases: ["PureMail -ピュアメール-", "PureMail"],
     developer: "0verflow",
     year: 2000,
     edition: "DVD edition",
@@ -135,6 +138,7 @@ export const GAMES: Game[] = [
     slug: "large-ponpon",
     title: "Large PonPon",
     original: "ら～じPonPon",
+    aliases: ["らーじPONPON", "Large Pon Pon"],
     developer: "0verflow",
     year: 1999,
     edition: "CD edition",
@@ -229,6 +233,7 @@ export const GAMES: Game[] = [
     slug: "hateshinaku-aoi",
     title: "Hateshinaku Aoi",
     original: "果てしなく青い、この空の下で…。",
+    aliases: ["Hateshinaku Aoi, Kono Sora no Shita de...", "果てしなく青い", "Hateao", "Aozora"],
     developer: "TOPCAT",
     year: 2000,
     edition: "complete edition (2009)",
@@ -320,6 +325,7 @@ export const GAMES: Game[] = [
     slug: "snow-radish",
     title: "Snow Radish Vacation",
     original: "Snowラディッシュバケーション!!",
+    aliases: ["Snow Radish Vacation!!", "スノー・ラディッシュ・バケーション!!", "I wanna be your everything"],
     developer: "0verflow",
     year: 2001,
     edition: "CD edition",
@@ -413,6 +419,7 @@ export const GAMES: Game[] = [
     slug: "imouto-de-ikou",
     title: "Imouto de Ikou!",
     original: "妹でいこう！",
+    aliases: ["Plenty of Pretty Sisters", "Forbidden Love"],
     developer: "0verflow",
     year: 2002,
     edition: "CD edition",
@@ -518,6 +525,7 @@ export const GAMES: Game[] = [
     slug: "pleasure-box",
     title: "Pleasure Box",
     original: "ぷれじゃ〜ボックス",
+    aliases: ["Overflow Pleasure Box", "オーバーフロー ぷれじゃ～ボックス", "ぷれじゃーボックス"],
     developer: "0verflow",
     year: 2001,
     edition: "CD edition",

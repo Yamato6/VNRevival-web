@@ -10,16 +10,53 @@ export function getStaticPaths() {
 }
 
 const { game } = Astro.props as { game: Game };
+
+// Japanese names get lang="ja", for the fonts and for screen readers.
+const isJapanese = (s: string) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s);
+const page = new URL(url(`/games/${game.slug}/`), Astro.site).href;
+const vndb = game.links.find((l) => l.label === "VNDB")?.href;
+const jsonLd = {
+  "@type": "WebPage",
+  url: page,
+  name: `${game.title} in VNRevival`,
+  about: {
+    "@type": "VideoGame",
+    name: game.title,
+    alternateName: [game.original, ...game.aliases],
+    description: game.summary,
+    author: { "@type": "Organization", name: game.developer },
+    datePublished: String(game.year),
+    inLanguage: "ja",
+    gamePlatform: "Windows 98",
+    genre: "Visual novel",
+    image: new URL(url(game.cover), Astro.site).href,
+    ...(vndb && { sameAs: vndb }),
+  },
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "VNRevival", item: new URL(url("/"), Astro.site).href },
+      { "@type": "ListItem", position: 2, name: "Supported games", item: new URL(url("/games/"), Astro.site).href },
+      { "@type": "ListItem", position: 3, name: game.title, item: page },
+    ],
+  },
+};
 ---
 <Base
-  title={game.title}
-  description={`${game.title} (${game.developer}, ${game.year}) in VNRevival: technical sheet, what works, the files it needs and screenshots.`}
+  title={`${game.title} (${game.original}) on Windows, macOS and Linux`}
+  description={`Play ${game.title} (${[game.original, ...game.aliases].join(", ")}; ${game.developer}, ${game.year}) from your own copy on today's Windows, macOS and Linux with VNRevival: technical sheet, what works, the files it needs and screenshots.`}
   current="games"
+  jsonLd={jsonLd}
 >
   <section class="doc-hero">
     <div class="wrap">
       <p class="crumbs"><a href={url("/games/")}>Supported games</a> / {game.engine}</p>
       <h1>{game.title} <span class="jp" lang="ja">{game.original}</span></h1>
+      {game.aliases.length > 0 && (
+        <p class="aka">Also known as {game.aliases.map((a, i) => (
+          <>{i > 0 && " · "}<span lang={isJapanese(a) ? "ja" : undefined}>{a}</span></>
+        ))}</p>
+      )}
       <p>{game.summary}</p>
       <p class="game-status"><span class={`status ${game.status}`}>{game.statusLabel}</span> in VNRevival · {game.edition}</p>
     </div>

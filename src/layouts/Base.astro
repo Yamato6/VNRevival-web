@@ -5,11 +5,20 @@ import Footer from "../components/Footer.astro";
 import { createHash } from "node:crypto";
 import { url } from "../lib/url";
 
-interface Props { title: string; description: string; current?: string }
-const { title, description, current } = Astro.props;
-const fullTitle = title === "VNRevival" ? "VNRevival — old visual novels, revived" : `${title} · VNRevival`;
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  /** schema.org data about the page, for search engines. */
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description, current, jsonLd } = Astro.props;
+const fullTitle = title === "VNRevival" ? "VNRevival — play old Japanese visual novels on Windows, macOS and Linux" : `${title} · VNRevival`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url("/img/banner.png"), Astro.site);
+// A data block, never run, so the CSP's script-src does not apply to it.
+// "<" is escaped so no text in the data can close the element.
+const ld = jsonLd && JSON.stringify({ "@context": "https://schema.org", ...jsonLd }).replace(/</g, "\\u003c");
 
 // Applies a pinned theme before the page is drawn. The CSP allows exactly this
 // text through its hash, so the two cannot drift apart.
@@ -65,6 +74,7 @@ const csp = import.meta.env.PROD
          Applied here, before the page is drawn, so it never flashes the other theme. -->
     <meta name="color-scheme" content="light dark" />
     <script is:inline set:html={themeScript}></script>
+    {ld && <script is:inline type="application/ld+json" set:html={ld} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

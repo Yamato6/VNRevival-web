@@ -6,7 +6,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "1.2.1";
+const FALLBACK = "1.3.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
@@ -34,7 +34,7 @@ const downloads = [
 ];
 
 const roadmap = [
-  { s: "done", t: "Formats in VNTools-rs", d: "OverflowADV2 (and its build 201) and ADV3, Large PonPon's engine, Overflow's modular MainSystem and TOPCAT's TCD3: packs, images, audio, MIDI music, script bytecode, and Indeo 5 and MPEG-1 video." },
+  { s: "done", t: "Formats in VNTools-rs", d: "OverflowADV2 (and its build 201) and ADV3, Large PonPon's engine, Overflow's modular MainSystem (with compiled or XML scripts) and TOPCAT's TCD3: packs, images, audio, MIDI music, script bytecode and XML, saves, and Indeo 5 and MPEG-1 video." },
   { s: "done", t: "Runtime core", d: "Window, rendering, input, Japanese text, audio mixing and headless runs for tests." },
   { s: "done", t: "Pure Mail complete", d: "Every engine function and effect, checked against the original program." },
   { s: "done", t: "Large PonPon complete", d: "Overflow's first engine (1999): every engine function, checked against the original program, and every ending played by the tests." },
@@ -42,6 +42,7 @@ const roadmap = [
   { s: "done", t: "Snow Radish Vacation complete", d: "OverflowADV3: every command the scripts use and every effect of the original's CPU module, checked against the original program, with its own title, map and history." },
   { s: "done", t: "妹でいこう！ complete", d: "Overflow's modular MainSystem: every command the scripts use, checked against the original program, with its own title, message window and backlog, and every heroine's ending played by the tests." },
   { s: "done", t: "ぷれじゃ〜ボックス complete", d: "OverflowADV2 build 201: every engine function, checked against the original program, with its start menu, side story, quiz and typing game, and every ending and opponent reached by the tests." },
+  { s: "done", t: "サマー・ラディッシュ・バケーション！！ complete", d: "Overflow's MainSystem with XML scripts: every function the scripts call, checked against the original program, with its own title, uniforms, maps and extras, the original's saves, and all eight endings played by the tests." },
   { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
   { s: "now", t: "Mods and translations", d: "Translations of the game text are in; replacing pictures and sounds is next." },
   { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
@@ -70,7 +71,7 @@ const download = (
 ---
 <Base
   title="VNRevival"
-  description="VNRevival plays old Japanese visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, Hateshinaku Aoi (果てしなく青い), Snow Radish Vacation, Imouto de Ikou! (妹でいこう！) and Pleasure Box (ぷれじゃ〜ボックス) today."
+  description="VNRevival plays old Japanese visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, Hateshinaku Aoi (果てしなく青い), Snow Radish Vacation, Imouto de Ikou! (妹でいこう！), Pleasure Box (ぷれじゃ〜ボックス) and Summer Radish Vacation!! (サマー・ラディッシュ・バケーション！！) today."
   current="home"
   jsonLd={jsonLd}
 >
@@ -194,7 +195,7 @@ const download = (
         </div>
       </div>
       <ol class="steps">
-        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い, 13 409 for Snow Radish Vacation, 202 120 for 妹でいこう！, 20 781 for ぷれじゃ〜ボックス.</MessageWindow></li>
+        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い, 13 409 for Snow Radish Vacation, 202 120 for 妹でいこう！, 20 781 for ぷれじゃ〜ボックス, 11 927 for サマー・ラディッシュ・バケーション！！.</MessageWindow></li>
         <li><MessageWindow name="2 · Translate">Fill them in with Poedit or any PO editor, and let <code>vntools</code> check the placeholders and your progress.</MessageWindow></li>
         <li><MessageWindow name="3 · Play">Add a <code>mod.json</code>, drop the folder into VNRevival's mods folder and choose it in <em>Settings → Game</em>.</MessageWindow></li>
       </ol>

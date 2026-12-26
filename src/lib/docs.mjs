@@ -137,7 +137,7 @@ export const DOC_PAGES = [
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-mainsystem"],
     title: "overflow-mainsystem",
-    description: "Readers for Overflow's modular MainSystem engine, the engine of 妹でいこう！: packs, pictures, scripts, text for translation and saves.",
+    description: "Readers for Overflow's modular MainSystem engine, the engine of 妹でいこう！ and, with XML scripts, of Summer Radish Vacation!!: packs, pictures, scripts, text for translation and saves.",
   },
   {
     file: "VNTools-rs/overflow-mainsystem/FORMATS.md",

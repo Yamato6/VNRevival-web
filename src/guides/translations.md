@@ -19,7 +19,8 @@ install it in VNRevival. You do not need to know how to program.
 * **[VNRevival](/#download) 0.5.0 or newer**, to play the translation
   (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い,
   1.0.0 or newer for Snow Radish Vacation, 1.1.0 or newer for 妹でいこう！,
-  1.2.0 or newer for ぷれじゃ〜ボックス).
+  1.2.0 or newer for ぷれじゃ〜ボックス, 1.3.0 or newer for
+  サマー・ラディッシュ・バケーション！！).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text. There are no ready-made downloads of it yet; it is
   built with Rust in one command:
@@ -271,7 +272,7 @@ VNRevival writes it in their place, so its `mod.json` needs no `names`
 either. VNRevival 1.1.0 and newer load it from `mods/mainsystem/`, the
 folder that *Settings → Game* shows for 妹でいこう！.
 
-Last, it exports the text of **ぷれじゃ〜ボックス**, from `pack/SCRIPT.DAT`
+It exports the text of **ぷれじゃ〜ボックス** as well, from `pack/SCRIPT.DAT`
 in the game's folder, with the same `vntools adv2 text export` and
 `vntools adv2 text check` as Pure Mail's (73 files, 20 781 texts:
 messages, speaker names, choices, the quiz's questions and answers and
@@ -284,3 +285,16 @@ name, and under `pure_mail` the names of the Pure Mail side story, as
 the [manual](/manual/#translations) explains. VNRevival 1.2.0 and newer
 load it from `mods/pbox/`, the folder that *Settings → Game* shows for
 ぷれじゃ〜ボックス.
+
+Last, it exports the text of **サマー・ラディッシュ・バケーション！！**
+(Ver1.1), from `PACK/SCRIPT.cmp` in the game's folder, with the same
+`vntools mainsystem text export` and `vntools mainsystem text check` as
+妹でいこう！'s (150 files, 11 927 texts: messages and choices). Its
+scripts are XML, and each text is found by its number in them. The
+speakers' names are pictures and are not in the PO files. The hero's
+names are written in the messages as `*0` (surname) and `*1` (given
+name): keep them where the name goes. In `mod.json`, `names` can give
+the hero's `surname` and `given` name; the voices still say his name, as
+the [manual](/manual/#translations) explains. VNRevival 1.3.0 and newer
+load it from `mods/summer-radish/`, the folder that *Settings → Game*
+shows for サマー・ラディッシュ・バケーション！！.

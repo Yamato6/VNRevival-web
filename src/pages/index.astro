@@ -6,12 +6,12 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "1.3.0";
+const FALLBACK = "1.4.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
 const shots = [
-  { src: "/img/game.png", alt: "Pure Mail running in VNRevival", caption: "The original scripts, voices and timings" },
+  { src: "/games/pure-mail/prologue.webp", alt: "Pure Mail running in VNRevival", caption: "The original scripts, voices and timings" },
   { src: "/img/library.png", alt: "The game library", caption: "One library for every game" },
   { src: "/img/history.png", alt: "Pure Mail's own history, with voices", caption: "The game's own history, with voices" },
   { src: "/img/settings.png", alt: "Text settings with a live preview", caption: "Readable text, your way" },
@@ -21,7 +21,7 @@ const features = [
   { t: "Runs the original scripts", d: "Each engine is reimplemented from its own bytecode, with the original timings, music (MIDI too), voices and movies, and optional filters that smooth blocky movies and lower the hiss of compressed sound." },
   { t: "Windows, macOS and Linux", d: "One program with no installer. The picture keeps its shape in any window size or full screen, with sharp text at your screen's resolution and optional upscaling." },
   { t: "One interface for every game", d: "A library, 10 save slots per game, a history that replays voices, auto mode, and skipping that stops at unread text, in ink and vermilion like the project's seal." },
-  { t: "Extras", d: "A CG gallery, a music room and scene replay. Progress made in the original game counts too, and each game's extras can be unlocked without touching it." },
+  { t: "Extras", d: "Most games' own CG, music and scene modes open from their title, as in the original, and every game has VNRevival's gallery, music room and scene replay. Progress made in the original game counts too, and each game's extras can be unlocked without touching it." },
   { t: "Easy to read", d: "Modern Japanese fonts, adjustable size and spacing, outlined text, high contrast and window opacity." },
   { t: "English, Spanish and Japanese", d: "The interface comes in three languages, and you can change its wording for each one. Fan translations of the games install as mods." },
 ];
@@ -95,7 +95,7 @@ const download = (
         <p class="hero-note">No game included: you need a legal copy. <a href="#download">All packages</a></p>
       </div>
       <div class="screen">
-        <img src={url("/img/game.png")} alt="Pure Mail running in VNRevival" width="1280" height="720" fetchpriority="high" />
+        <img src={url("/games/pure-mail/prologue.webp")} alt="Pure Mail running in VNRevival" width="1280" height="720" fetchpriority="high" />
         <MessageWindow name="VNRevival" type>Your copy of the game, on today's computers.</MessageWindow>
       </div>
     </div>

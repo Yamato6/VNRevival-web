@@ -11,7 +11,6 @@ const root = resolve(site, process.env.DOCS_ROOT ?? "..");
 const vnr = join(root, "VNRevival");
 
 const files = {
-  "docs/images/game.png": "game.png",
   "docs/images/library.png": "library.png",
   "docs/images/history.png": "history.png",
   "docs/images/settings.png": "settings.png",

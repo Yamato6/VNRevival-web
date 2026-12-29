@@ -84,7 +84,7 @@ export const DOC_PAGES = [
     description: "The settled choices behind VNTools-rs's crates and formats notes, and why they were made.",
   },
   {
-    file: "VNTools-rs/overflow-adv2/README.md",
+    file: "VNTools-rs/engines/overflow-adv2/README.md",
     path: "/vntools/overflow-adv2/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-adv2"],
@@ -92,7 +92,7 @@ export const DOC_PAGES = [
     description: "Readers for OverflowADV2, the engine of Pure Mail and Pleasure Box: packs, LZSS, images, audio, scripts and saves.",
   },
   {
-    file: "VNTools-rs/overflow-adv2/FORMATS.md",
+    file: "VNTools-rs/engines/overflow-adv2/FORMATS.md",
     path: "/vntools/overflow-adv2/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-adv2"],
@@ -100,7 +100,7 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for the OverflowADV2 engine's file formats, with Pleasure Box's build 201.",
   },
   {
-    file: "VNTools-rs/overflow-lpp/README.md",
+    file: "VNTools-rs/engines/overflow-lpp/README.md",
     path: "/vntools/overflow-lpp/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-lpp"],
@@ -108,7 +108,7 @@ export const DOC_PAGES = [
     description: "Readers for Overflow's first engine, used by Large PonPon: packs, images, audio, music and scripts.",
   },
   {
-    file: "VNTools-rs/overflow-lpp/FORMATS.md",
+    file: "VNTools-rs/engines/overflow-lpp/FORMATS.md",
     path: "/vntools/overflow-lpp/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-lpp"],
@@ -116,7 +116,7 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for the file formats of Overflow's first engine.",
   },
   {
-    file: "VNTools-rs/overflow-adv3/README.md",
+    file: "VNTools-rs/engines/overflow-adv3/README.md",
     path: "/vntools/overflow-adv3/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-adv3"],
@@ -124,7 +124,7 @@ export const DOC_PAGES = [
     description: "Readers for OverflowADV3, the engine of Snow Radish Vacation: scripts, images, audio, saves and the script machine.",
   },
   {
-    file: "VNTools-rs/overflow-adv3/FORMATS.md",
+    file: "VNTools-rs/engines/overflow-adv3/FORMATS.md",
     path: "/vntools/overflow-adv3/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-adv3"],
@@ -132,7 +132,7 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for OverflowADV3: its file formats, script machine, message window, transitions and screens.",
   },
   {
-    file: "VNTools-rs/overflow-mainsystem/README.md",
+    file: "VNTools-rs/engines/overflow-mainsystem/README.md",
     path: "/vntools/overflow-mainsystem/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-mainsystem"],
@@ -140,7 +140,7 @@ export const DOC_PAGES = [
     description: "Readers for Overflow's modular MainSystem engine, the engine of 妹でいこう！ and, with XML scripts, of Summer Radish Vacation!!: packs, pictures, scripts, text for translation and saves.",
   },
   {
-    file: "VNTools-rs/overflow-mainsystem/FORMATS.md",
+    file: "VNTools-rs/engines/overflow-mainsystem/FORMATS.md",
     path: "/vntools/overflow-mainsystem/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "overflow-mainsystem"],
@@ -148,7 +148,7 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for Overflow's MainSystem engine: its packs, pictures, scripts and saves, with the modules' addresses they come from.",
   },
   {
-    file: "VNTools-rs/topcat-tcd3/README.md",
+    file: "VNTools-rs/engines/topcat-tcd3/README.md",
     path: "/vntools/topcat-tcd3/",
     section: "vntools",
     crumbs: ["VNTools-rs", "topcat-tcd3"],
@@ -156,7 +156,7 @@ export const DOC_PAGES = [
     description: "Readers for TOPCAT's engine with TCD3 packs, used by 果てしなく青い: packs, images, audio, scripts and saves.",
   },
   {
-    file: "VNTools-rs/topcat-tcd3/FORMATS.md",
+    file: "VNTools-rs/engines/topcat-tcd3/FORMATS.md",
     path: "/vntools/topcat-tcd3/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "topcat-tcd3"],
@@ -164,7 +164,7 @@ export const DOC_PAGES = [
     description: "Reverse-engineering notes for the file formats and the interpreter of TOPCAT's TCD3 engine.",
   },
   {
-    file: "VNTools-rs/indeo/README.md",
+    file: "VNTools-rs/codecs/indeo/README.md",
     path: "/vntools/indeo/",
     section: "vntools",
     crumbs: ["VNTools-rs", "indeo"],
@@ -172,7 +172,7 @@ export const DOC_PAGES = [
     description: "An AVI reader, an Intel Indeo Video 5 decoder and a Microsoft ADPCM sound decoder in safe Rust.",
   },
   {
-    file: "VNTools-rs/indeo/FORMATS.md",
+    file: "VNTools-rs/codecs/indeo/FORMATS.md",
     path: "/vntools/indeo/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "indeo"],
@@ -180,7 +180,7 @@ export const DOC_PAGES = [
     description: "Notes on the AVI container, the Intel Indeo Video 5 codec and Microsoft ADPCM sound.",
   },
   {
-    file: "VNTools-rs/mpeg1/README.md",
+    file: "VNTools-rs/codecs/mpeg1/README.md",
     path: "/vntools/mpeg1/",
     section: "vntools",
     crumbs: ["VNTools-rs", "mpeg1"],
@@ -188,7 +188,7 @@ export const DOC_PAGES = [
     description: "An MPEG-1 program stream demuxer and MPEG-1 video and Layer II sound decoders in safe Rust.",
   },
   {
-    file: "VNTools-rs/mpeg1/FORMATS.md",
+    file: "VNTools-rs/codecs/mpeg1/FORMATS.md",
     path: "/vntools/mpeg1/formats/",
     section: "vntools",
     crumbs: ["VNTools-rs", "mpeg1"],
@@ -196,7 +196,7 @@ export const DOC_PAGES = [
     description: "Notes on what the mpeg1 crate implements of ISO 11172, checked against another decoder.",
   },
   {
-    file: "VNTools-rs/vntools-po/README.md",
+    file: "VNTools-rs/tools/vntools-po/README.md",
     path: "/vntools/vntools-po/",
     section: "vntools",
     crumbs: ["VNTools-rs", "vntools-po"],

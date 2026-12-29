@@ -19,8 +19,8 @@ project repositories when the site is built.
 | `/manual/` | `VNRevival/docs/MANUAL.md` |
 | `/developing/` | `VNRevival/docs/DEVELOPING.md` |
 | `/vntools/` | `VNTools-rs/README.md` |
-| `/vntools/<crate>/` | `VNTools-rs/<crate>/README.md` |
-| `/vntools/<crate>/formats/` | `VNTools-rs/<crate>/FORMATS.md` |
+| `/vntools/<crate>/` | `VNTools-rs/<group>/<crate>/README.md` |
+| `/vntools/<crate>/formats/` | `VNTools-rs/<group>/<crate>/FORMATS.md` |
 | `/translations/` | `src/guides/translations.md` (written here) |
 
 The list lives in [`src/lib/docs.mjs`](src/lib/docs.mjs). Links between

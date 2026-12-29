@@ -14,7 +14,7 @@ const vnrevival = defineCollection({
 const vntools = defineCollection({
   loader: glob({
     base: pathToFileURL(REPOS["VNTools-rs"].dir + "/"),
-    pattern: ["README.md", "docs/{ROADMAP,DECISIONS}.md", "{overflow-adv2,overflow-lpp,overflow-adv3,overflow-mainsystem,topcat-tcd3,indeo,mpeg1}/{README,FORMATS}.md", "vntools-po/README.md"],
+    pattern: ["README.md", "docs/{ROADMAP,DECISIONS}.md", "engines/{overflow-adv2,overflow-lpp,overflow-adv3,overflow-mainsystem,topcat-tcd3}/{README,FORMATS}.md", "codecs/{indeo,mpeg1}/{README,FORMATS}.md", "tools/vntools-po/README.md"],
     generateId: keepPath,
   }),
 });

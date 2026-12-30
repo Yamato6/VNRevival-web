@@ -424,6 +424,7 @@ th.num-col, td.num-col { text-align: right; white-space: nowrap; }
 .doc-hero h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); margin-bottom: 0.3em; }
 .doc-hero p { color: var(--ink-2); max-width: 44em; font-size: 1.08rem; margin: 0; }
 .doc-hero .aka { font-size: 0.92rem; color: var(--muted); margin: -0.2em 0 0.9em; }
+.doc-hero .doc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .doc-hero .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
 
 .doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }
@@ -458,6 +459,13 @@ th.num-col, td.num-col { text-align: right; white-space: nowrap; }
 .prose table { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 1.4em; }
 .prose blockquote { margin: 0 0 1.4em; border-left: 3px solid var(--seal); background: var(--paper-2); padding: 12px 16px; }
 .prose blockquote p:last-child { margin: 0; }
+.prose blockquote.alert .alert-title { margin: 0 0 4px; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--seal); }
+.prose details { margin: 0 0 1.4em; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); padding: 0 16px; }
+.prose details > summary { cursor: pointer; padding: 10px 0; }
+.prose details > summary::marker { color: var(--seal); }
+.prose details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 1em; }
+.prose details > :last-child:not(summary) { margin-bottom: 1em; }
+.prose img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .prose h2 a, .prose h3 a { text-decoration: none; }
 

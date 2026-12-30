@@ -39,6 +39,15 @@ const crumbLinks = page.crumbs.map((c: string, i: number) => {
       </p>
       <h1>{page.title}</h1>
       <p>{page.description}</p>
+      {page.actions && (
+        <p class="doc-actions">
+          {page.actions.map((a: { label: string; note?: string; href: string; primary?: boolean }) => (
+            <a class={a.primary ? "btn btn-seal" : "btn"} href={a.href.startsWith("/") ? url(a.href) : a.href}>
+              {a.note ? <span>{a.label}<small>{a.note}</small></span> : a.label}
+            </a>
+          ))}
+        </p>
+      )}
       {siblings.length > 1 && (
         <nav class="doc-tabs" aria-label="In this crate">
           {siblings.map((s) => (

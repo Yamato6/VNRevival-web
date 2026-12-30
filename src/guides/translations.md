@@ -22,18 +22,23 @@ install it in VNRevival. You do not need to know how to program.
   1.2.0 or newer for ぷれじゃ〜ボックス, 1.3.0 or newer for
   サマー・ラディッシュ・バケーション！！).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
-  check the text. There are no ready-made downloads of it yet; it is
-  built with Rust in one command:
-  1. Install Rust 1.85 or newer from [rustup.rs](https://rustup.rs/)
-     (on Windows it also asks for the Visual Studio C++ build tools).
-  2. In a terminal, run:
+  check the text:
+  1. Download the package for your system from VNTools-rs's
+     [latest release](https://github.com/Yamato6/VNTools-rs/releases/latest)
+     and extract it. On Linux take the `.tar.gz`: the AppImage has only
+     the window. Nothing has to be installed.
+  2. Open a terminal in the folder that holds `vntools` (`vntools.exe` on
+     Windows), or put that folder in your `PATH`, and check that it works
+     with `vntools --help`. If the system warns about it the first time,
+     [VNTools-rs's manual](/vntools/manual/#installing) tells what to do.
+  3. Or build it with Rust 1.95 or newer from [rustup.rs](https://rustup.rs/):
 
      ```sh
      cargo install --git https://github.com/Yamato6/VNTools-rs vntools-cli
      ```
 
-  3. Check that it works with `vntools --help`. Running the same
-     `cargo install` command again later updates it.
+  The VNTools window in the same package can export and check the text
+  too, from its *Text…* button; this guide uses the command.
 * **A PO editor.** [Poedit](https://poedit.net/) is free and simple;
   Lokalize and OmegaT work too, and Weblate or Crowdin let a team
   translate together in the browser. Any text editor that saves UTF-8

@@ -20,7 +20,7 @@ install it in VNRevival. You do not need to know how to program.
   (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い,
   1.0.0 or newer for Snow Radish Vacation, 1.1.0 or newer for 妹でいこう！,
   1.2.0 or newer for ぷれじゃ〜ボックス, 1.3.0 or newer for
-  サマー・ラディッシュ・バケーション！！).
+  サマー・ラディッシュ・バケーション！！, 1.5.0 or newer for サマーラディッシュ２).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text:
   1. Download the package for your system from VNTools-rs's
@@ -303,3 +303,16 @@ the hero's `surname` and `given` name; the voices still say his name, as
 the [manual](/manual/#translations) explains. VNRevival 1.3.0 and newer
 load it from `mods/summer-radish/`, the folder that *Settings → Game*
 shows for サマー・ラディッシュ・バケーション！！.
+
+Its sequel, **サマーラディッシュ２**, is exported the same way, from
+`PACK/SCRIPT.cmp` in its folder. The game ships update packs beside the
+main ones, and `SCRIPT000.cmp` holds most of the scripts it actually
+plays: given `SCRIPT.cmp`, `vntools mainsystem text export` and
+`vntools mainsystem text check` read the update pack first, as the game
+does (56 files, 10 666 texts: messages and choices). The speakers' names
+are pictures, as in the first game, and there are no hero's names, so
+its `mod.json` needs no `names`. VNRevival 1.5.0 and newer load it from
+`mods/summer-radish2/`, the folder that *Settings → Game* shows for
+サマーラディッシュ２. The packaged `vntools` 1.1.0 cannot open this game's
+packs yet: until the next release of VNTools-rs, build it with the
+`cargo install` command above.

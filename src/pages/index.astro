@@ -6,7 +6,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { url, GITHUB } from "../lib/url";
 import { GAMES } from "../lib/games";
 
-const FALLBACK = "1.4.0";
+const FALLBACK = "1.5.0";
 const pkg = (suffix: string) => `VNRevival-${FALLBACK}-${suffix}`;
 const direct = (suffix: string) => `${GITHUB.vnrevival}/releases/download/v${FALLBACK}/${pkg(suffix)}`;
 
@@ -43,6 +43,7 @@ const roadmap = [
   { s: "done", t: "妹でいこう！ complete", d: "Overflow's modular MainSystem: every command the scripts use, checked against the original program, with its own title, message window and backlog, and every heroine's ending played by the tests." },
   { s: "done", t: "ぷれじゃ〜ボックス complete", d: "OverflowADV2 build 201: every engine function, checked against the original program, with its start menu, side story, quiz and typing game, and every ending and opponent reached by the tests." },
   { s: "done", t: "サマー・ラディッシュ・バケーション！！ complete", d: "Overflow's MainSystem with XML scripts: every function the scripts call, checked against the original program, with its own title, uniforms, maps and extras, the original's saves, and all eight endings played by the tests." },
+  { s: "done", t: "サマーラディッシュ２ complete", d: "The same engine with the game's own module: every function the scripts call, checked against the original program, with its uniforms, four maps a day, affection chart, mask wipes and extras, the original's saves, and every ending played by the tests." },
   { s: "done", t: "Universal interface", d: "Library, menus, saves, history, settings, extras, accessibility and interface languages." },
   { s: "now", t: "Mods and translations", d: "Translations of the game text are in; replacing pictures and sounds is next." },
   { s: "todo", t: "More engines", d: "Tell us which game you would like to see next." },
@@ -71,7 +72,7 @@ const download = (
 ---
 <Base
   title="VNRevival"
-  description="VNRevival plays old Japanese visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, Hateshinaku Aoi (果てしなく青い), Snow Radish Vacation, Imouto de Ikou! (妹でいこう！), Pleasure Box (ぷれじゃ〜ボックス) and Summer Radish Vacation!! (サマー・ラディッシュ・バケーション！！) today."
+  description="VNRevival plays old Japanese visual novels from your own copy on Windows, macOS and Linux, like ScummVM for visual novels. Pure Mail, Large PonPon, Hateshinaku Aoi (果てしなく青い), Snow Radish Vacation, Imouto de Ikou! (妹でいこう！), Pleasure Box (ぷれじゃ〜ボックス), Summer Radish Vacation!! (サマー・ラディッシュ・バケーション！！) and Summer Radish Vacation!! 2 (サマーラディッシュ２) today."
   current="home"
   jsonLd={jsonLd}
 >
@@ -195,7 +196,7 @@ const download = (
         </div>
       </div>
       <ol class="steps">
-        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い, 13 409 for Snow Radish Vacation, 202 120 for 妹でいこう！, 20 781 for ぷれじゃ〜ボックス, 11 927 for サマー・ラディッシュ・バケーション！！.</MessageWindow></li>
+        <li><MessageWindow name="1 · Export">One <code>vntools</code> command writes the text of every script as PO files: 86 561 texts for Pure Mail, 11 605 for Large PonPon, 27 911 for 果てしなく青い, 13 409 for Snow Radish Vacation, 202 120 for 妹でいこう！, 20 781 for ぷれじゃ〜ボックス, 11 927 for サマー・ラディッシュ・バケーション！！, 10 666 for サマーラディッシュ２.</MessageWindow></li>
         <li><MessageWindow name="2 · Translate">Fill them in with Poedit or any PO editor, and let <code>vntools</code> check the placeholders and your progress.</MessageWindow></li>
         <li><MessageWindow name="3 · Play">Add a <code>mod.json</code>, drop the folder into VNRevival's mods folder and choose it in <em>Settings → Game</em>.</MessageWindow></li>
       </ol>

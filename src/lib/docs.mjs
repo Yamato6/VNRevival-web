@@ -162,7 +162,7 @@ export const DOC_PAGES = [
     "Reads the data of OverflowADV3, the engine of Snow Radish Vacation: scripts, images, audio, saves and the script machine.",
     "Notes on OverflowADV3: its file formats, script machine, message window, transitions and screens."),
   ...crate("engines/overflow-mainsystem", "Overflow MainSystem",
-    "Reads the data of Overflow's modular MainSystem engine, the engine of 妹でいこう！ and, with XML scripts, of Summer Radish Vacation!!: packs, pictures, scripts, text for translation and saves.",
+    "Reads the data of Overflow's modular MainSystem engine, the engine of 妹でいこう！ and, with XML scripts, of Summer Radish Vacation!! and its sequel: packs, pictures, scripts, text for translation and saves.",
     "Notes on Overflow's MainSystem engine: its packs, pictures, scripts and saves, with the modules' addresses they come from."),
   ...crate("engines/topcat-tcd3", "TOPCAT TCD3",
     "Reads the data of TOPCAT's engine with TCD3 packs, used by 果てしなく青い: packs, images, audio, movies, scripts and saves.",

@@ -26,6 +26,8 @@ export interface Game {
   sheet: { label: string; value: string }[];
   /** Main staff, by role. */
   staff: { role: string; names: string }[];
+  /** The credits come mostly from the game's own staff roll, VNDB having few. */
+  creditsFromGame?: boolean;
   /** Main characters and their voices. */
   cast: { name: string; jp: string; voice?: string }[];
   /** Where the sheet's facts come from, and other references. */
@@ -811,6 +813,97 @@ export const GAMES: Game[] = [
       { src: "/games/summer-radish2/noon-map.webp", alt: "The noon map: the restaurant's rooms and the street, with the faces of who is where and the floor lit", caption: "The noon map, with who is where" },
       { src: "/games/summer-radish2/night-map.webp", alt: "The same map at night, in darker colours", caption: "The night map" },
       { src: "/games/summer-radish2/sayura.webp", alt: "Sayura, with glasses and a cardigan, sitting on a red bench", caption: "Sayura, replayed from the replay mode" },
+    ],
+  },
+  {
+    slug: "magical-unity",
+    title: "Magical☆Unity",
+    original: "マジカル★ユニティー",
+    aliases: ["マジカル☆ユニティー", "Magical Unity", "MAGICAL UNIted Take off"],
+    developer: "0verflow",
+    year: 2003,
+    edition: "CD edition",
+    engine: "Overflow MainSystem (no scripts)",
+    status: "ok",
+    statusLabel: "Complete",
+    statusNote: "The game's own module, its stages, quiz rules, clocks and endings, is implemented and checked against the original program; tests reach all eight endings, one after a continue.",
+    summary:
+      "Chris, a young witch, sets off with her cat Dyna to free her master Flora, held in the castle on the island of Pregnan. " +
+      "On the way stand the knight captain Fiona, the princess general Amelia and an armoured guardian, and each answer Chris gets right " +
+      "is a blast of magic. A quiz game in five stages against the clock, with animated scenes and boss movies.",
+    cover: "/games/magical-unity/quiz.webp",
+    sheet: [
+      { label: "Title", value: "マジカル★ユニティー (Magical☆Unity), MAGICAL UNIted Take off on its title screen" },
+      { label: "Developer", value: "0verflow (オーバーフロー)" },
+      { label: "Publisher", value: "0verflow" },
+      { label: "First release", value: "28 December 2003, 1 CD" },
+      { label: "Supported edition", value: "The CD edition (MagicalUNITy.exe), installed, with its MOVIE folder" },
+      { label: "Platform", value: "Windows" },
+      { label: "Resolution", value: "800 × 600, shown at 4:3 in any window; text drawn at the window's resolution" },
+      { label: "Language", value: "Japanese; fan translations load in VNRevival as mods" },
+      { label: "Voices", value: "Fully voiced" },
+      { label: "Age rating", value: "18+" },
+      { label: "Engine", value: "Overflow's modular MainSystem with no scripts: the game is its own module, M-UNITY.sdll" },
+      { label: "Gameplay", value: "Quiz: 499 questions with four answers, five stages of 240 seconds, lives and battles" },
+      { label: "Music and sound", value: "Ogg Vorbis" },
+      { label: "Movies", value: "Intel Indeo Video 5 (AVI): the prologue, the stage endings and the bosses' turns" },
+    ],
+    staff: [
+      { role: "Director & scenario", names: "Mathers Numakichi" },
+      { role: "Original art & character design", names: "Kubo Satoshi" },
+      { role: "Program", names: "GON" },
+      { role: "Background art", names: "GOLDEN BELL" },
+      { role: "Music", names: "KIRIKO / HIKO SOUND" },
+      { role: "Songs", names: "UNITY and KIRIKO: 「トキメキのドア」, 「さかさま★マーメイド」, 「MAGICAL GIRL GLIDIN'」, 「ホホエミノマホウ〜CHANGE THE WORLD〜」" },
+      { role: "Demo movie", names: "RMG Rainbow-Motion-Graphics" },
+    ],
+    creditsFromGame: true,
+    cast: [
+      { name: "Chris (protagonist)", jp: "クリス", voice: "Sakurada Eri" },
+      { name: "Dyna, her cat", jp: "ダイナ", voice: "Murasakibana Sumire" },
+      { name: "Flora, her master", jp: "フローラ", voice: "Hibino Akari" },
+      { name: "Fiona, the knight captain", jp: "フィオナ", voice: "Oono Marina" },
+      { name: "Princess Amelia", jp: "アメリア姫", voice: "Ueno Mizuki" },
+      { name: "Prince Peter", jp: "ピーター王子", voice: "Hirai Tatsuya" },
+    ],
+    links: [
+      { label: "VNDB", href: "https://vndb.org/v21516" },
+    ],
+    formats: "/vntools/overflow-mainsystem/formats/",
+    detect: ["M-UNITY.CNF", "module/M-UNITY.sdll"],
+    files: [
+      { file: "PACK/GRAPHIC.cmp", holds: "Backgrounds, characters and enemies with their animations, the quiz screen, the title, the staff roll and the wipe masks", count: "139", size: "69 MB" },
+      { file: "PACK/SOUND.cmp", holds: "Music, sound effects and voices (Ogg Vorbis)", count: "258", size: "24 MB" },
+      { file: "PACK/QUIZ.cmp", holds: "The quiz: 499 questions and their answers (DATA.INI)", count: "1", size: "71 KB" },
+      { file: "MOVIE/*.avi", holds: "The prologue, the stage endings and the bosses' movies (Indeo 5)", count: "10", size: "410 MB" },
+      { file: "module/*", holds: "The engine's modules and M-UNITY.sdll, which holds the stages, their scenes and the quiz rules", count: "46", size: "4 MB" },
+    ],
+    works: [
+      "Boots like the original and runs the game's own module as a machine over its stage tables: the stage clock, each question's clock, lives, the enemies' hit points, time over, continue, game over and the eight endings, checked against the original program; automated tests reach every ending, one after a continue",
+      "The Overflow logo and the original title, with its quit dialog",
+      "The stages' scenes, with lip sync, the original's text box and the one-second mask wipes, the music with its intros, voices and sound effects",
+      "The quiz screen and its HUD: the two clocks, the lives, the right and wrong marks, by mouse or with the arrow keys; the questions are drawn and shuffled as the original does",
+      "The battles, with each enemy's animation, shadow, voice and sound, the bosses' movies and the time-over sign",
+      "The movies, the continue and game over screens, and the eight staff rolls",
+      "Saves anywhere in a stage (the original has none): loading plays that stage again from its start, with the same questions",
+      "The player's text settings (size, spacing, outline, high contrast) in the scenes, with a box of VNRevival's when the text no longer fits",
+      "VNRevival's extras: the staff rolls' pictures, the music and each ending and movie, as you reach them",
+      "Translation mods: the questions, the answers, the scenes' lines and the speakers' names, voices kept",
+    ],
+    missing: [
+      "VNRevival's pause menu and its full-screen setting stand in for the original's right-click menu",
+      "As in the original, the scenes' text has no history and no auto mode",
+      "The quiz keeps its original layout whatever the text settings: a line too long for its plate loses its last character",
+    ],
+    shots: [
+      { src: "/games/magical-unity/title.webp", alt: "Magical Unity's title screen: Chris under the logo, with Game start and Exit", caption: "The original title screen" },
+      { src: "/games/magical-unity/scene.webp", alt: "Dyna, a yellow cat with a red cape, in a forest, with a line in the original text box", caption: "A stage's opening scene" },
+      { src: "/games/magical-unity/quiz.webp", alt: "A winged yellow ball over a forest path, under a question with four answers and the clocks", caption: "The quiz, with both clocks and the lives" },
+      { src: "/games/magical-unity/battle.webp", alt: "The same enemy, half hidden, while a question is asked about vegetables", caption: "A battle" },
+      { src: "/games/magical-unity/right.webp", alt: "A blue ring around the enemy after a right answer", caption: "A right answer" },
+      { src: "/games/magical-unity/boss-movie.webp", alt: "A walking tree trunk with a face, in a movie framed over the stage", caption: "A boss's movie, over the stage" },
+      { src: "/games/magical-unity/continue.webp", alt: "The continue screen, with Yes and No plates", caption: "The continue screen" },
+      { src: "/games/magical-unity/cast.webp", alt: "A sepia card listing the cast and their voices", caption: "The staff roll" },
     ],
   },
 ];

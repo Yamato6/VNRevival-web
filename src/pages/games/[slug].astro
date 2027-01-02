@@ -99,7 +99,7 @@ const jsonLd = {
         <span class="num">02 — Credits</span>
         <div>
           <h2>Who made it</h2>
-          <p>The main staff and the voice cast, as listed on <a href={game.links[0].href} rel="noopener">{game.links[0].label}</a>.</p>
+          <p>The main staff and the voice cast, as listed {game.creditsFromGame ? "in the game's own staff roll and on " : "on "}<a href={game.links[0].href} rel="noopener">{game.links[0].label}</a>.</p>
         </div>
       </div>
       <div class="sheet credits">

@@ -20,7 +20,8 @@ install it in VNRevival. You do not need to know how to program.
   (0.6.0 or newer for Large PonPon, 0.10.0 or newer for 果てしなく青い,
   1.0.0 or newer for Snow Radish Vacation, 1.1.0 or newer for 妹でいこう！,
   1.2.0 or newer for ぷれじゃ〜ボックス, 1.3.0 or newer for
-  サマー・ラディッシュ・バケーション！！, 1.5.0 or newer for サマーラディッシュ２).
+  サマー・ラディッシュ・バケーション！！, 1.5.0 or newer for サマーラディッシュ２, 1.6.0 or newer for
+  マジカル★ユニティー).
 * **The `vntools` command** from [VNTools-rs](/vntools/), to export and
   check the text:
   1. Download the package for your system from VNTools-rs's
@@ -313,6 +314,17 @@ does (56 files, 10 666 texts: messages and choices). The speakers' names
 are pictures, as in the first game, and there are no hero's names, so
 its `mod.json` needs no `names`. VNRevival 1.5.0 and newer load it from
 `mods/summer-radish2/`, the folder that *Settings → Game* shows for
-サマーラディッシュ２. The packaged `vntools` 1.1.0 cannot open this game's
-packs yet: until the next release of VNTools-rs, build it with the
-`cargo install` command above.
+サマーラディッシュ２. It needs `vntools` 1.2.0 or newer.
+
+**マジカル★ユニティー** has no scripts: its scenes and their lines are
+in the game's module, `module/M-UNITY.sdll`, and its quiz in
+`PACK/QUIZ.cmp`. Give `vntools mainsystem text export` and
+`vntools mainsystem text check` the game's folder, the one that holds
+`PACK/` and `module/`, and they write two files: `data.po`, the 499
+questions and their four answers (keyed `QUIZnnnn/QUESTION` and
+`QUIZnnnn/ANSER0` to `3`), and `m-unity.po`, the scenes' lines and the
+speakers' names (2 552 texts in all). A question may take three lines
+at most; an answer or a scene's line, one. The quiz keeps the
+original's layout, so keep the answers short. It needs `vntools` 1.3.0
+or newer; VNRevival 1.6.0 and newer load it from `mods/magical-unity/`,
+the folder that *Settings → Game* shows for マジカル★ユニティー.
